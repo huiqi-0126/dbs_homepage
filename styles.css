@@ -109,7 +109,7 @@ body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI
 .footer .content { display: flex; justify-content: center; align-items: flex-start; gap: 146px; width: 100%; max-width: 1200px; margin: 0 auto; padding-top: 24px; }
 .footer .content .middle, .footer .content .right { margin-top: 0; }
 .footer .content .title { height: 32px; font-family: HarmonyOS Sans SC, HarmonyOS Sans SC; font-weight: bold; font-size: 18px; color: white; line-height: 32px; text-align: left; }
-.footer .left .logo { width: 200px; height: 60px; background: url("/public/home/logo_footer.png") center center no-repeat; background-size: 100%; }
+.footer .left .logo { width: 200px; height: 60px; background: url("/home/logo_footer.png") center center no-repeat; background-size: 100%; }
 .footer .left .contact { padding-top: 10px; list-style: none; padding-left: 0; }
 .footer .left .contact > li { font-family: HarmonyOS Sans SC, HarmonyOS Sans SC; font-weight: 400; font-size: 14px; color: #737b8c; line-height: 24px; text-align: left; }
 .footer .left .media, .footer .left .pay { display: flex; gap: 24px; justify-content: flex-start; margin-top: 10px; }
