@@ -140,6 +140,11 @@ body::before { content: ""; position: fixed; inset: 0; background: url("home/bg.
 .screen { scroll-snap-align: start; min-height: calc(100vh - var(--nav-h)); display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .screen .title { padding-top: 0; }
 
+/* Scroll down hint arrow (fixed at bottom center) */
+.scroll-hint { position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%); z-index: 40; display: none; width: 48px; height: 48px; border-radius: 8px; background: transparent; border: none; box-shadow: none; cursor: pointer; backdrop-filter: none; }
+.scroll-hint img { width: 64px; height: 64px; filter: none; }
+.scroll-hint.show { display: flex; align-items: center; justify-content: center; }
+
 /* White rounded panel to float above background */
 .panel { display: inline-block; width: 1500px; height: auto; margin: 0 auto; padding: 20px 28px 44px; background: rgba(255,255,255,0.97); border-radius: 24px; box-shadow: 0 24px 64px rgba(0,0,0,0.28); backdrop-filter: saturate(110%) blur(2px); position: relative; z-index: 1; }
 

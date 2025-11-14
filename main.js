@@ -166,6 +166,25 @@ updateScrollHint();
 window.addEventListener('resize', updateScrollHint);
 if (scrollContainer) scrollContainer.addEventListener('scroll', updateScrollHint);
 
+// Scroll to next screen when clicking the hint
+if (scrollHint) {
+  scrollHint.addEventListener('click', () => {
+    if (!scrollContainer) return;
+    const screens = Array.from(document.querySelectorAll('.screen'));
+    const containerTop = scrollContainer.getBoundingClientRect().top;
+    const offsets = screens.map(s => s.getBoundingClientRect().top - containerTop + scrollContainer.scrollTop);
+    // 找到当前所在屏索引（最接近且不超过当前滚动位置）
+    let currentIdx = 0;
+    for (let i = 0; i < offsets.length; i++) {
+      if (offsets[i] <= scrollContainer.scrollTop + 2) currentIdx = i;
+      else break;
+    }
+    const nextIdx = Math.min(currentIdx + 1, offsets.length - 1);
+    const targetTop = offsets[nextIdx];
+    scrollContainer.scrollTo({ top: targetTop, behavior: 'smooth' });
+  });
+}
+
 // Ring Category: lazy init + every-enter reveal with 5s delay
 (function(){
   const ringSection = document.getElementById('ringCategory');
