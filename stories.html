@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>首页 - Dreambrand</title>
+    <!-- Swiper CSS (match index.html) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+      :root{
+        --bg:#000; --text:#fff; --muted:#c8c8c8; --frame:#101010; --border:#1f1f1f; --accent:#3b7cff;
+        --maxw:1520px; --nav-h:96px;
+      }
+      *{box-sizing:border-box}
+      html,body{height:100%}
+      body{margin:0; background:var(--bg); color:var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial}
+
+      /* Header: same as categoryRing */
+      .site-nav{position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; padding:18px 28px; background:transparent}
+      .brand{display:flex; flex-direction:column; gap:6px}
+      .brand .logo{font-weight:900; letter-spacing:1px; font-size:28px}
+      .brand .sub{font-size:12px; color:#b0b0b0}
+      .menu{display:flex; gap:24px}
+      .menu a{color:#cfcfcf; text-decoration:none; font-size:14px}
+      .menu a:hover{color:#fff}
+
+      /* Hero Background */
+      .hero-background{position:absolute; top:var(--nav-h); left:0; right:0; height:calc(100vh - var(--nav-h)); z-index:-1; background:url("./home/bg.jpg") top/cover no-repeat; filter:saturate(.9) brightness(.9);}
+      .hero-background::after{content:""; position:absolute; inset:0; background:radial-gradient(rgba(0,0,0,.72), rgba(0,0,0,.52));}
+
+      /* Foreground hero stage (centered) */
+      .stage{position:relative; z-index:10; max-width:var(--maxw); margin:0 auto; padding:0 28px; min-height:calc(100vh - 140px); display:flex; align-items:center; justify-content:center;}
+      .cols{display:flex; flex-direction:column; align-items:center; gap:26px; text-align:center}
+      .hero-title{font-weight:900; font-size:62px; line-height:1.06; letter-spacing:.5px; text-shadow:0 4px 24px rgba(0,0,0,.45)}
+      .feature{ box-shadow:0 0 0 2px rgba(255,255,255,.06) inset}
+      .feature-inner{background:#000; border:1px solid #2a2a2a; padding:8px; width:min(1800px, 92vw);  border-radius:6px;margin:0 auto}
+      .feature img{width:100%; height:auto; display:block; background:#fff; border-radius:2px}
+
+      /* CTAs */
+      .ctas{display:flex; justify-content:center; gap:24px; margin-top:126px}
+      .cta{display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border-radius:10px; font-weight:600; text-decoration:none; box-shadow:0 8px 24px rgba(0,0,0,.45)}
+      .cta.register{background:#0f0f0f; color:#fff; border:1px solid #2a2a2a}
+      .cta.explore{background:#fff; color:#000}
+      .cta img{width:24px; height:24px}
+
+      .down{position:fixed; left:50%; bottom:24px; transform:translateX(-50%); width:22px; height:22px}
+      .down::after{content:""; position:absolute; inset:0; border-right:4px solid var(--accent); border-bottom:4px solid var(--accent); transform:rotate(45deg)}
+
+      @media (max-width:1200px){
+        .hero-title{font-size:52px}
+      }
+
+      /* DreamBrand section styles moved from index/styles */
+      .screen{min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center}
+      .title{padding-top:80px}
+      .label{font-weight:bold; font-size:48px; color:black; line-height:48px; text-align:center; margin-bottom:64px}
+      .text{font-size:24px; font-weight:500; line-height:32px; text-align:center; color:rgba(0,0,0,0.6); margin-bottom:40px}
+      .container{width:80%; max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:24px}
+      .line{width:1200px; margin:20px auto; height:2px; background-color:#eaeaea}
+      .panel{display:inline-block; width:1500px; height:auto; margin:0 auto; padding:40px 48px 64px; background:rgba(255,255,255,0.97); border-radius:24px; box-shadow:0 24px 64px rgba(0,0,0,0.28); backdrop-filter:saturate(110%) blur(2px); position:relative; z-index:1}
+      .dreamBrand .container{width:1364px; margin:0 auto; display:flex; gap:52px; justify-content:center; align-items:stretch}
+      .screen .title{padding-top:0}
+
+      /* DreamBrand cards mapping (copied from styles.css) */
+      .imageBox{width:420px}
+      .imageItem{position:relative; width:420px; height:420px; user-select:none; -webkit-user-drag:none; overflow:hidden; border-radius:18px; background-clip:padding-box}
+      .imageItem .imageWrap{width:100%; height:100%; transition:transform .5s}
+      .imageItem .mask{position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.7); opacity:0; transition:opacity .5s; color:#fff; font-weight:bold; font-size:40px; line-height:48px; text-align:center; font-style:normal; text-transform:none; display:flex; align-items:center; justify-content:center}
+      .imageItem .mask>div{padding:0 20px; transform:translateY(0); transition:transform .5s}
+      .imageItem .mask::after{content:""; position:absolute; width:24px; height:24px; bottom:20px; right:20px; background:url("/home/icon-arrow-br.webp") no-repeat; background-size:cover; transform:translate(-10px,-10px); transition:transform .3s, left .3s}
+      .imageItem:hover .imageWrap{transform:scale3d(1.2,1.2,1); filter:blur(3px)}
+      .imageItem:hover .mask{opacity:1}
+      .imageItem:hover .mask>div{transform:translateY(0)}
+      .imageItem:hover .mask::after{transform:translate(0,0)}
+      .imageBox .txt{padding:20px 0}
+      .imageBox .txt h2{font-size:18px; color:black; margin-bottom:16px}
+      .imageBox .txt p{font-size:14px; color:#303133; line-height:24px}
+
+      /* Success Stories styles copied from styles.css */
+      .success-stories{width:100%; display:flex; flex-direction:column; align-items:center}
+      .success-stories .label{font-weight:bold; font-size:40px; color:black; line-height:48px; text-align:center; margin-top:80px}
+      .carousel{position:relative; width:860px; margin:0 auto; padding:56px 50px}
+      .slider{background-color:white; border-radius:16px}
+      .slider .title{font-weight:bold; font-size:18px; text-align:center; padding-top:24px}
+      .slider .content{padding:24px 50px 40px 50px; display:flex}
+      .slider .image{width:300px}
+      .slider .info{padding-top:20px}
+      .slider .info>div{font-size:14px; color:#666}
+      .slider .info>div:nth-child(1){font-weight:bold; color:rgba(0,0,0,.9)}
+      .slider .info>div:nth-child(2){padding-top:10px}
+      .slider .info>div:nth-child(3){padding-top:8px}
+      .slider .desc{padding-top:16px; font-size:14px; color:#666}
+      .slider .nickName{font-size:14px; font-weight:bold; color:rgba(0,0,0,.9); text-align:right}
+      .preEl, .nextEl{z-index:1; color:rgba(119,119,119,0.5)}
+      .preEl::after, .nextEl::after{font-size:60px}
+      .preEl{left:-80px}
+      .nextEl{right:-80px}
+    </style>
+  </head>
+  <body>
+    <!-- Header (same as categoryRing.html) -->
+    <header class="site-nav">
+      <div class="brand">
+        <div class="logo">DREAMBRAND</div>
+        <div class="sub">Lorem ipsum dolor sit amet, adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</div>
+      </div>
+      <nav class="menu">
+        <a href="#">Create</a>
+        <a href="#">Gallery</a>
+        <a href="#">Explore</a>
+        <a href="#">Log in</a>
+      </nav>
+    </header>
+
+    <div class="hero-background"></div>
+
+      <section class="success-stories screen" id="successStories">
+        <div class="panel">
+          <div class="label">Success Stories</div>
+          <div class="carousel">
+            <div id="successSwiper" class="swiper">
+              <div id="successSwiperWrapper" class="swiper-wrapper"></div>
+            </div>
+            <div class="swiper-button-prev preEl"></div>
+            <div class="swiper-button-next nextEl"></div>
+          </div>
+        </div>
+      </section>
+      
+    <div class="down" aria-hidden="true"></div>
+
+    <!-- Swiper JS (match index.html) -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+      // Success Stories data copied from index/main.js
+      const successStoriesList = [
+        { title: "Mom's $30K Side Gig", nickName: "- Amy, Full-time Mom and Jewelry Designer", desc: "\"Dream Brand Studio let me crush my entrepreneurial goals while being there for my family. Their platform made it a breeze to design,produce, and sell my personalized birthstone collection. It's not just a tool; it's a side-hustler's best friend.\"", info: { label: "Amy's Birthstone Success", value: ["- Sold 1,500 pieces in one month", "- Generated $30,000 in revenue"] }, image: { link: "./home/success_stories_03.png" } },
+        { title: "Eco-Startup's $100K Boost", nickName: "- Sarah, Eco-Friendly Jewelry Brand Founder", desc: "\"Dream Brand Studio took me from jewelry newbie to startup sensation. Their sustainable options and design templates helped me create buzz-worthy pieces in no time. From concept to funding, they had my back. It's not just a tool; it's a launchpad for entrepreneurs.\"", info: { label: "Sarah's Journey", value: ["- Featured on multiple sustainability blogs in 3 months", "- Secured $100,000 in seed funding"] }, image: { link: "./home/success_stories_02.png" } },
+        { title: "Nature's $50K Windfall", nickName: "- Mia, Independent Jewelry Designer", desc: "\"Dream Brand Studio didn't just bring my ideas to life; they supercharged my entire business. In 7 days flat, they turned my nature-inspired concepts into a full-blown collection that flew off the shelves during the holidays. This isn't just a platform;it's rocket fuel for designers' dreams.\"", info: { label: "Mia's Breakthrough", value: ["- Design completed in just 7 days", "-$50,000 revenue in 2 weeks during holiday season"] }, image: { link: "./home/success_stories_01.png" } },
+        { title: "24-Hour $75K Frenzy", nickName: "- Chloe, Lifestyle Influencer with 500K followers", desc: "\"Dream Brand Studio is the secret sauce for turning followers into dollars. Their AI designs and market testing nailed my audience's taste, leading to mind-blowing sales. This isn't just a platform;it's an influence amplifier on steroids.\"", info: { label: "Chloe's Influence Triumph", value: ["- Sold 2,000 pieces on Instagram in 24 hours", "- Raked in over $75,000 in sales"] }, image: { link: "./home/success_stories_04.png" } },
+        { title: "Old Brand's 40% Sales Surge", nickName: "- Robert Johnson, CEO of Johnson Jewels", desc: "\"Dream Brand Studio breathed new life into our century-old brand.Their trend analysis and AI tools helped us create a collection that resonated with younger buyers. We saw a 40% jump in online sales and became a hit with millennials. It's not just a platform; it's a bridge between tradition and innovation.\"", info: { label: "Johnson Jewels' Rejuvenation", value: ["- Launched trendy capsule collection", "- 40% increase in online sales within 2 months"] }, image: { link: "./home/success_stories_05.png" } },
+      ];
+
+      // Render slides and init Swiper (same as index)
+      const successSwiperWrapper = document.getElementById('successSwiperWrapper');
+      if (successSwiperWrapper) {
+        successStoriesList.forEach((s) => {
+          const slide = document.createElement('div');
+          slide.className = 'swiper-slide slider';
+          const infos = s.info.value.map((v) => `<div>${v}</div>`).join('');
+          slide.innerHTML = `
+            <div class="title">${s.title}</div>
+            <div class="content">
+              <div class="image">
+                <img src="${s.image.link}" alt="${s.title}" width="300" height="300" />
+              </div>
+              <div style="padding-left:20px; flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+                <div>
+                  <div class="info"><div>${s.info.label}</div>${infos}</div>
+                  <div class="desc">${s.desc}</div>
+                </div>
+                <div class="nickName">${s.nickName}</div>
+              </div>
+            </div>
+          `;
+          successSwiperWrapper.appendChild(slide);
+        });
+      }
+
+      const successSwiper = new Swiper('#successSwiper', {
+        effect: 'cards',
+        grabCursor: true,
+        autoplay: { delay: 6000 },
+        initialSlide: 2,
+        navigation: { nextEl: '.swiper-button-prev', prevEl: '.swiper-button-next' },
+      });
+    </script>
+
+  </body>
+  </html>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cap Photos - Dreambrand</title>
+    <style>
+      :root{
+        --bg:#000; --text:#fff; --muted:#c8c8c8; --accent:#ff5a2f; --panel:#0f0f0f; --border:#222; --maxw:1500px;
+      }
+      *{box-sizing:border-box}
+      html,body{height:100%}
+      body{margin:0; background:var(--bg); color:var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial}
+
+      /* Header: same as categoryRing.html */
+      .site-nav{display:flex; align-items:center; justify-content:space-between; padding:18px 28px;}
+      .brand{display:flex; flex-direction:column; gap:6px}
+      .brand .logo{font-weight:900; letter-spacing:1px}
+      .brand .sub{font-size:12px; color:#b3b3b3; opacity:.9}
+      .menu{display:flex; gap:24px}
+      .menu a{color:#cfcfcf; text-decoration:none; font-size:14px}
+      .menu a:hover{color:#fff}
+
+      /* Hero section */
+      .hero{max-width:var(--maxw); margin:0 auto; padding:20px 28px 28px; display:grid; grid-template-columns: 1.1fr 1fr; gap:28px; align-items:center}
+      .hero h1{font-weight:900; font-size:56px; line-height:1.12; letter-spacing:.3px; margin:0 0 14px}
+      .hero p{color:#d0d0d0; font-size:16px; line-height:1.7; max-width:620px}
+      .hero .cta{display:inline-block; margin-top:18px; background:var(--accent); color:#fff; padding:12px 18px; border-radius:6px; text-decoration:none; font-weight:700; box-shadow:0 10px 28px rgba(255,90,47,.3)}
+
+      /* Right mosaic (4x4) */
+      .mosaic{display:grid; grid-template-columns:repeat(4, 1fr); gap:6px}
+      .tile{position:relative; width:100%; aspect-ratio:1/1; overflow:hidden; border-radius:6px; background:#121212}
+      .tile img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+
+      /* Logos bar (white strip) */
+      .logos{max-width:var(--maxw); margin:24px auto 0; padding:0 28px}
+      .logos .strip{background:#fff; border-radius:4px; display:flex; align-items:center; justify-content:center; gap:48px; padding:14px}
+      .logos img{height:28px; width:auto; filter:grayscale(100%)}
+
+      /* Section title centered */
+      .section-title{margin:42px auto 18px; text-align:center; max-width:var(--maxw); padding:0 28px}
+      .section-title h2{font-size:28px; font-weight:800; letter-spacing:.2px}
+
+      /* Large gallery grid */
+      .gallery{max-width:var(--maxw); margin:0 auto; padding:0 28px}
+      .grid{display:grid; grid-template-columns:repeat(10, 1fr); gap:8px}
+      .grid .tile{border-radius:4px}
+
+      /* How-to steps */
+      .how{max-width:var(--maxw); margin:52px auto 0; padding:0 28px}
+      .steps{display:grid; grid-template-columns:repeat(3, 1fr); gap:32px; align-items:start}
+      .step{background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:18px}
+      .step .thumb{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:12px}
+      .step .thumb .tile{aspect-ratio:1/1}
+      .step h3{font-size:22px; font-weight:800; margin:6px 0}
+      .step p{color:#cfcfcf; font-size:14px; line-height:1.6}
+
+      /* Pricing cards */
+      .pricing{max-width:var(--maxw); margin:52px auto 80px; padding:0 28px}
+      .switch{display:flex; justify-content:center; margin-bottom:16px}
+      .switch .seg{background:#161616; border:1px solid #2a2a2a; border-radius:24px; padding:6px; display:inline-flex; gap:6px}
+      .seg a{color:#cfcfcf; text-decoration:none; padding:8px 16px; border-radius:18px}
+      .seg a.active{background:#fff; color:#000}
+      .plans{display:grid; grid-template-columns:repeat(4, 1fr); gap:18px}
+      .plan{background:#0f0f0f; border:1px solid #2a2a2a; border-radius:12px; padding:18px}
+      .plan h4{font-size:18px; font-weight:800; margin:6px 0 12px}
+      .price{font-size:20px; font-weight:700; margin-bottom:12px}
+      .plan ul{list-style:none; padding-left:0; margin:0; color:#cfcfcf}
+      .plan ul li{padding:6px 0; border-top:1px dashed #222}
+
+      @media (max-width:1200px){
+        .hero{grid-template-columns: 1fr}
+        .plans{grid-template-columns:1fr 1fr}
+        .grid{grid-template-columns:repeat(6,1fr)}
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header (same as categoryRing.html) -->
+    <header class="site-nav">
+      <div class="brand">
+        <div class="logo">DREAMBRAND</div>
+        <div class="sub">Launch better and faster, delivering visuals that sell.</div>
+      </div>
+      <nav class="menu">
+        <a href="#">Create</a>
+        <a href="#">Gallery</a>
+        <a href="#">Explore</a>
+        <a href="#">Log in</a>
+      </nav>
+    </header>
+
+    <!-- Hero: left text, right 4x4 mosaic -->
+    <section class="hero">
+      <div>
+        <h1>Beautiful Cap photos, without expensive photo shoots</h1>
+        <p>Create studio-quality product images and viral visuals in seconds. Each AI-trained template is optimized for scene, model, and vibe — delivering visuals that truly sell.</p>
+        <a class="cta" href="#">Get 10 free photos every month</a>
+      </div>
+      <div class="mosaic" aria-hidden="true">
+        <div class="tile"><img src="./home/ring/23963774120908805.png" alt="tile"/></div>
+        <div class="tile"><img src="./home/ring/23963774484240389.png" alt="tile"/></div>
+        <div class="tile"><img src="./home/ring/23963774672459781.png" alt="tile"/></div>
+        <div class="tile"><img src="./home/ring/23963774817556485.png" alt="tile"/></div>
+        <div class="tile"><img src="./home/ring/23963774999746565.png" alt="tile"/></div>
+        <div class="tile"><img src="./home/ring/23963775480387589.png" alt="tile"/></div>
+        <div class="tile"><img src="./home/ring/23964031954475013.png" alt="tile"/></div>
+        <div class="tile"><img src="./home/ring/23964032227497989.png" alt="tile"/></div>
+        <div class="tile"><img src="./home/ring/23964032558061573.png" alt="tile"/></div>
+        <div class="tile"><img src="./home/ring/23964032655579141.png" alt="tile"/></div>
+        <div class="tile"><img src="./home/ring/23964032883513349.png" alt="tile"/></div>
+        <div class="tile"><img src="./home/ring/23964033220237317.png" alt="tile"/></div>
+        <div class="tile"><img src="./home/ring/23964033557878789.png" alt="tile"/></div>
+        <div class="tile"><img src="./home/ring/23964054728103941.png" alt="tile"/></div>
+        <div class="tile"><img src="./home/ring/23964267866249221.png" alt="tile"/></div>
+        <div class="tile"><img src="./home/ring/23964268490020869.png" alt="tile"/></div>
+      </div>
+    </section>
+
+    <!-- Logos strip -->
+    <section class="logos">
+      <div class="strip">
+        <img src="./home/brand-1@2x.png" alt="brand1"/>
+        <img src="./home/brand-2@2x.png" alt="brand2"/>
+        <img src="./home/brand-3@2x.jpeg" alt="brand3"/>
+        <img src="./home/brand-1@2x.png" alt="brand1b"/>
+        <img src="./home/brand-2@2x.png" alt="brand2b"/>
+      </div>
+    </section>
+
+    <!-- Centered section title -->
+    <div class="section-title">
+      <h2>Cap AI product photos for every scent, mood, and occasion</h2>
+    </div>
+
+    <!-- Large mosaic gallery -->
+    <section class="gallery">
+      <div class="grid">
+        <div class="tile"><img src="./home/necklace/24023360732157957.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023360741988357.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023360745527301.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023360750376965.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023360764270597.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023360887347205.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023360895342597.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023360912381957.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023360998103045.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023361043716101.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023361269553157.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023361286723589.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023361387255813.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023361402591237.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023361603524613.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023361608767493.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023361933170693.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023362283788293.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023362814892037.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023363706312709.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023363721779205.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023364789229573.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023365391898629.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023365988276229.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023366326441989.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023366444537861.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023366498408453.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023366700521477.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023366822025221.png" alt="necklace"/></div>
+        <div class="tile"><img src="./home/necklace/24023367634933765.png" alt="necklace"/></div>
+      </div>
+    </section>
+
+    <!-- How-to steps -->
+    <section class="how">
+      <h2 style="text-align:center; font-size:28px; font-weight:800; margin:0 0 18px">How to get beautiful Cap photos & Viral Videos</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="thumb">
+            <div class="tile"><img src="./home/product-1.jpg" alt="thumb"/></div>
+            <div class="tile"><img src="./home/product-2.jpg" alt="thumb"/></div>
+            <div class="tile"><img src="./home/pay-5.jpg" alt="thumb"/></div>
+            <div class="tile"><img src="./home/pay-6.jpg" alt="thumb"/></div>
+          </div>
+          <h3>1. Choose background</h3>
+          <p>Pick from 100+ themes & scenes. Different vibes to match your brand and product.</p>
+        </div>
+        <div class="step">
+          <div class="thumb">
+            <div class="tile"><img src="./home/pay-7.jpg" alt="thumb"/></div>
+            <div class="tile"><img src="./home/pay-8.jpg" alt="thumb"/></div>
+            <div class="tile"><img src="./home/pay-9.jpg" alt="thumb"/></div>
+            <div class="tile"><img src="./home/pay-10.jpg" alt="thumb"/></div>
+          </div>
+          <h3>2. Choose vibe & models</h3>
+          <p>Select the mood and model type. AI sets the best scene for your product.</p>
+        </div>
+        <div class="step">
+          <div class="thumb">
+            <div class="tile"><img src="./home/success_stories_01.png" alt="thumb"/></div>
+            <div class="tile"><img src="./home/success_stories_02.png" alt="thumb"/></div>
+            <div class="tile"><img src="./home/success_stories_03.png" alt="thumb"/></div>
+            <div class="tile"><img src="./home/success_stories_04.png" alt="thumb"/></div>
+          </div>
+          <h3>3. Get product photos & Viral videos</h3>
+          <p>AI generates stunning photos and videos instantly. Replace backgrounds to fit your perfect vibe.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing section -->
+    <section class="pricing">
+      <h2 style="text-align:center; font-size:28px; font-weight:800; margin:0 0 18px">Get beautiful product photos in seconds</h2>
+      <div class="switch"><div class="seg"><a class="active" href="#">Pay per month</a><a href="#">Save 30%</a></div></div>
+      <div class="plans">
+        <div class="plan">
+          <h4>Free</h4>
+          <div class="price">Free</div>
+          <ul>
+            <li>✔ 3 Templates</li>
+            <li>✔ Basic Background Swap</li>
+            <li>✔ Low-res Export</li>
+            <li>✔ Community Support</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <h4>Basic</h4>
+          <div class="price">$8 / month</div>
+          <ul>
+            <li>✔ Full Template Library</li>
+            <li>✔ Background Swap</li>
+            <li>✔ 4K Photos</li>
+            <li>✔ Standard Support</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <h4>Pro</h4>
+          <div class="price">$24 / month</div>
+          <ul>
+            <li>✔ Advanced Scene Controls</li>
+            <li>✔ Model Selection</li>
+            <li>✔ 4K Photos & Videos</li>
+            <li>✔ Priority Support</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <h4>Ultra</h4>
+          <div class="price">$48 / month</div>
+          <ul>
+            <li>✔ Everything in Pro</li>
+            <li>✔ Team Collaboration</li>
+            <li>✔ Brand Kit & Styles</li>
+            <li>✔ Dedicated Manager</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </body>
+ </html>

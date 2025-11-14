@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Offer - Dreambrand</title>
+    <style>
+      :root{
+        --bg:#000; --text:#fff; --muted:#c8c8c8; --frame:#101010; --border:#1f1f1f; --accent:#3b7cff;
+        --maxw:1520px; --nav-h:96px;
+      }
+      *{box-sizing:border-box}
+      html,body{height:100%}
+      body{margin:0; background:var(--bg); color:var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial}
+
+      /* Header: same as categoryRing */
+      .site-nav{position:sticky; top:0; z-index:20; display:flex; align-items:center; justify-content:space-between; padding:18px 28px; background:transparent}
+      .brand{display:flex; flex-direction:column; gap:6px}
+      .brand .logo{font-weight:900; letter-spacing:1px; font-size:28px}
+      .brand .sub{font-size:12px; color:#b0b0b0}
+      .menu{display:flex; gap:24px}
+      .menu a{color:#cfcfcf; text-decoration:none; font-size:14px}
+      .menu a:hover{color:#fff}
+
+      /* Hero Background */
+      .hero-background{position:absolute; top:var(--nav-h); left:0; right:0; height:calc(100vh - var(--nav-h)); z-index:-1; background:url("./home/bg.jpg") top/cover no-repeat; filter:saturate(.9) brightness(.9);}
+      .hero-background::after{content:""; position:absolute; inset:0; background:radial-gradient(rgba(0,0,0,.72), rgba(0,0,0,.52));}
+
+
+      /* White panel */
+      .panel{max-width:var(--maxw); margin:34px auto 0; padding:44px 48px 52px; background:#fff; color:#111; border-radius:18px; box-shadow:0 24px 64px var(--shadow);}
+      .panel .title{font-weight:900; font-size:40px; text-align:center; margin:0 0 28px;}
+
+      /* Cards row */
+      .cards{display:grid; grid-template-columns:repeat(4,1fr); gap:28px}
+      .card{display:flex; flex-direction:column; align-items:center}
+      .card .thumb{width:100%; aspect-ratio:4/3; background:#ddd; border-radius:8px; overflow:hidden}
+      .card .thumb img{width:100%; height:100%; object-fit:cover}
+      .card .name{margin-top:12px; font-weight:700; color:#222}
+      .card .desc{font-size:12px; color:#666; margin-top:6px}
+      .card .btn{margin-top:12px; background:#eee; color:#111; border:1px solid #d8d8d8; border-radius:20px; padding:8px 16px; text-decoration:none}
+
+      /* Bottom CTA bubble */
+      .cta-bubble{position:fixed; left:50%; bottom:36px; transform:translateX(-50%); background:#0b0b0b; border:1px solid #1e1e1e; border-radius:14px; padding:10px 16px; display:flex; gap:18px; align-items:center; box-shadow:0 12px 28px rgba(0,0,0,.35);}
+      .cta-bubble a{display:inline-flex; align-items:center; gap:10px; padding:10px 18px; border-radius:10px; text-decoration:none; font-weight:500}
+      .cta-bubble a img{width:20px; height:20px}
+      .cta-bubble .register{background:#111827; color:#fff}
+      .cta-bubble .explore{background:#e6e6e6; color:#111}
+
+      @media (max-width:1200px){
+        .cards{grid-template-columns:repeat(2,1fr)}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+
+    <header class="site-nav">
+      <div class="brand">
+        <div class="logo">DREAMBRAND</div>
+        <div class="sub">Lorem ipsum dolor sit amet, adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</div>
+      </div>
+      <nav class="menu">
+        <a href="#">Create</a>
+        <a href="#">Gallery</a>
+        <a href="#">Explore</a>
+        <a href="#">Log in</a>
+      </nav>
+    </header>
+<div class="hero-background"></div>
+    <main class="panel">
+      <div class="title">The Jewelry We Offer</div>
+      <div class="cards">
+        <div class="card">
+          <div class="thumb"><img src="./home/jewelry-1@2x.png" alt="Bracelets"/></div>
+          <div class="name">Bracelets</div>
+          <div class="desc">Grace Your Wrists with Allure</div>
+          <a class="btn" href="#">Discover</a>
+        </div>
+        <div class="card">
+          <div class="thumb"><img src="./home/jewelry-2@2x.png" alt="Rings"/></div>
+          <div class="name">Rings</div>
+          <div class="desc">Embellish Your Fingers with Style</div>
+          <a class="btn" href="#">Discover</a>
+        </div>
+        <div class="card">
+          <div class="thumb"><img src="./home/jewelry-3@2x.png" alt="Earrings"/></div>
+          <div class="name">Earrings</div>
+          <div class="desc">Frame Your Face with Beauty</div>
+          <a class="btn" href="#">Discover</a>
+        </div>
+        <div class="card">
+          <div class="thumb"><img src="./home/jewelry-4@2x.png" alt="Necklaces"/></div>
+          <div class="name">Necklaces -</div>
+          <div class="desc">Adorn Your Neckline with Elegance</div>
+          <a class="btn" href="#">Discover</a>
+        </div>
+      </div>
+    </main>
+
+    <div class="cta-bubble">
+      <a class="register" href="https://ai.dreambrand.studio/signup" target="_blank" rel="noopener"><img src="./home/register.png" alt="Register"/>Register</a>
+      <a class="explore" href="https://ai.dreambrand.studio/" target="_blank" rel="noopener"><img src="./home/explore.png" alt="Explore"/>Explore</a>
+    </div>
+
+  </body>
+ </html>

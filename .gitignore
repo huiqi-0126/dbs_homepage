@@ -1,0 +1,12 @@
+# 忽略项目根目录下的 node_modules 目录（及所有子文件）
+node_modules/*
+dist/*
+home/*
+
+# 忽略 src 目录下的 temp 子目录
+srctemp
+
+# 忽略根目录下的 logs 目录（无论是否有内容）
+logs
+
+.DS_Store

@@ -165,3 +165,184 @@ function updateScrollHint() {
 updateScrollHint();
 window.addEventListener('resize', updateScrollHint);
 if (scrollContainer) scrollContainer.addEventListener('scroll', updateScrollHint);
+
+// Ring Category: lazy init + every-enter reveal with 5s delay
+(function(){
+  const ringSection = document.getElementById('ringCategory');
+  const ringGrid = document.getElementById('ringGrid');
+  const productImg = document.getElementById('ringProductImg');
+  const prevBtn = document.getElementById('catPrev');
+  const nextBtn = document.getElementById('catNext');
+  if (!ringSection || !ringGrid) return;
+
+  const REVEAL_DELAY_MS = 500; // 每次进入视口后延时5秒
+  let placeholdersBuilt = false;
+  let revealTimer = null;
+  let inView = false;
+  let currentCategory = 'ring'; // 'ring' | 'necklace'
+
+  async function buildPlaceholders(){
+    try {
+      ringGrid.setAttribute('aria-busy', 'true');
+      const res = await fetch('./home/ring/images.json');
+      const names = await res.json();
+      const fragment = document.createDocumentFragment();
+      names.forEach((name, i) => {
+        const tile = document.createElement('div');
+        tile.className = 'tile';
+        const img = document.createElement('img');
+        img.dataset.src = './home/ring/' + name; // 延迟加载
+        img.alt = 'ring-' + i;
+        img.style.transitionDelay = (40 * (i % 25)) + 'ms';
+        tile.appendChild(img);
+        fragment.appendChild(tile);
+      });
+      ringGrid.appendChild(fragment);
+      placeholdersBuilt = true;
+    } catch (err) {
+      console.error('加载图片列表失败:', err);
+      ringGrid.innerHTML = '<div style="color:#f88">图片列表加载失败</div>';
+    }
+  }
+
+  // Build placeholders for a given category (ring/necklace)
+  async function buildPlaceholdersForCategory(cat){
+    try {
+      ringGrid.setAttribute('aria-busy', 'true');
+      ringGrid.innerHTML = '';
+      const res = await fetch(`./home/${cat}/images.json`);
+      const names = await res.json();
+      const fragment = document.createDocumentFragment();
+      names.forEach((name, i) => {
+        const tile = document.createElement('div');
+        tile.className = 'tile';
+        const img = document.createElement('img');
+        img.dataset.src = `./home/${cat}/` + name;
+        img.alt = `${cat}-${i}`;
+        img.style.transitionDelay = (40 * (i % 25)) + 'ms';
+        tile.appendChild(img);
+        fragment.appendChild(tile);
+      });
+      ringGrid.appendChild(fragment);
+      placeholdersBuilt = true;
+    } catch (err) {
+      console.error('加载图片列表失败:', err);
+      ringGrid.innerHTML = '<div style="color:#f88">图片列表加载失败</div>';
+    }
+  }
+
+  function ensureImagesLoaded(){
+    const images = ringGrid.querySelectorAll('img');
+    images.forEach((img) => {
+      if (!img.src) {
+        img.src = img.dataset.src;
+        img.onload = () => {
+          const parent = img.parentElement;
+          if (parent) parent.classList.add('loaded'); // 隐藏骨架
+        };
+      }
+    });
+    ringGrid.setAttribute('aria-busy', 'false');
+  }
+
+  function setRevealState(show){
+    const tiles = ringGrid.querySelectorAll('.tile');
+    if (!tiles.length) return;
+    if (!show) {
+      tiles.forEach(t => t.classList.remove('revealed'));
+      return;
+    }
+    // 先清除，再强制回流后添加以重启过渡
+    tiles.forEach(t => t.classList.remove('revealed'));
+    void ringGrid.offsetHeight; // 强制回流
+    tiles.forEach(t => t.classList.add('revealed'));
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      inView = entry.isIntersecting;
+      if (entry.isIntersecting) {
+        (async () => {
+          if (!placeholdersBuilt) await buildPlaceholdersForCategory(currentCategory);
+          ensureImagesLoaded();
+          if (revealTimer) clearTimeout(revealTimer);
+          revealTimer = setTimeout(() => setRevealState(true), REVEAL_DELAY_MS);
+        })();
+      } else {
+        if (revealTimer) { clearTimeout(revealTimer); revealTimer = null; }
+        setRevealState(false); // 离开视口时重置，保证下次进入再显现
+      }
+    });
+  }, { threshold: 0.6 });
+
+  observer.observe(ringSection);
+
+  // Switch category via arrows
+  async function switchCategory(cat){
+    if (cat === currentCategory) return;
+    currentCategory = cat;
+    if (revealTimer) { clearTimeout(revealTimer); revealTimer = null; }
+    setRevealState(false);
+    placeholdersBuilt = false;
+    await buildPlaceholdersForCategory(cat);
+    ensureImagesLoaded();
+    if (productImg) {
+      productImg.src = cat === 'ring' ? './home/product-1.jpg' : './home/product-2.jpg';
+    }
+    if (inView) {
+      revealTimer = setTimeout(() => setRevealState(true), REVEAL_DELAY_MS);
+    }
+  }
+
+  function onPrev(){ switchCategory(currentCategory === 'necklace' ? 'ring' : 'necklace'); }
+  function onNext(){ switchCategory(currentCategory === 'ring' ? 'necklace' : 'ring'); }
+  if (prevBtn) prevBtn.addEventListener('click', onPrev);
+  if (nextBtn) nextBtn.addEventListener('click', onNext);
+})();
+
+// Ring Category: align left gallery height with right product card
+(function(){
+  const productImg = document.getElementById('ringProductImg');
+  const gallery = document.querySelector('.ring-category .gallery');
+  function align(){
+    const productCard = document.querySelector('.ring-category .product-card');
+    if (!gallery || !productCard) return;
+    const h = productCard.clientHeight;
+    gallery.style.height = h + 'px';
+  }
+  if (productImg && productImg.complete){ align(); }
+  if (productImg) productImg.addEventListener('load', align);
+  window.addEventListener('resize', align);
+})();
+
+// Flow section: arrow-based image switching (flow1..flow4) + stage highlight
+(function(){
+  const img = document.getElementById('flowImg');
+  const prev = document.getElementById('flowPrev');
+  const next = document.getElementById('flowNext');
+  const flowLine = document.getElementById('flowLine');
+  const stageItems = flowLine ? flowLine.querySelectorAll('.stage-item') : null;
+  if (!img) return;
+  const slides = ['./home/flow1.png', './home/flow2.png', './home/flow3.png', './home/flow4.png'];
+  let idx = slides.indexOf(img.getAttribute('src'));
+  if (idx < 0) idx = 0;
+
+  function updateStageHighlight(index){
+    if (!stageItems) return;
+    stageItems.forEach((el, i) => {
+      el.classList.toggle('primary', i === index);
+    });
+  }
+
+  function setImage(i){
+    idx = (i + slides.length) % slides.length;
+    img.src = slides[idx];
+    updateStageHighlight(idx);
+  }
+  function onPrev(){ setImage(idx - 1); }
+  function onNext(){ setImage(idx + 1); }
+  if (prev) prev.addEventListener('click', onPrev);
+  if (next) next.addEventListener('click', onNext);
+  // initialize highlight based on initial image
+  updateStageHighlight(idx);
+})();
