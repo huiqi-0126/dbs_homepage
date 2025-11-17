@@ -34,8 +34,11 @@
 
       /* Logos bar (white strip) */
       .logos{max-width:var(--maxw); margin:24px auto 0; padding:0 28px}
-      .logos .strip{background:#fff; border-radius:4px; display:flex; align-items:center; justify-content:center; gap:48px; padding:14px}
       .logos img{height:28px; width:auto; filter:grayscale(100%)}
+
+      /* Centered single image strip */
+      .center-strip{max-width:var(--maxw); margin:24px auto 0; padding:0 28px; display:flex; justify-content:center; align-items:center}
+      .center-strip img{max-width:100%; height:auto; display:block}
 
       /* Section title centered */
       .section-title{margin:42px auto 18px; text-align:center; max-width:var(--maxw); padding:0 28px}
@@ -118,14 +121,8 @@
     </section>
 
     <!-- Logos strip -->
-    <section class="logos">
-      <div class="strip">
-        <img src="./home/brand-1@2x.png" alt="brand1"/>
-        <img src="./home/brand-2@2x.png" alt="brand2"/>
-        <img src="./home/brand-3@2x.jpeg" alt="brand3"/>
-        <img src="./home/brand-1@2x.png" alt="brand1b"/>
-        <img src="./home/brand-2@2x.png" alt="brand2b"/>
-      </div>
+    <section class="center-strip">      
+        <img src="./home/cap-1.png" alt="brand1"/>
     </section>
 
     <!-- Centered section title -->

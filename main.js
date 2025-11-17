@@ -198,7 +198,14 @@ if (scrollHint) {
   let placeholdersBuilt = false;
   let revealTimer = null;
   let inView = false;
-  let currentCategory = 'ring'; // 'ring' | 'necklace'
+  const CATEGORIES = ['ring','necklace','glasses','bag'];
+  let currentCategory = 'ring';
+  const PRODUCT_MAP = {
+    ring: './home/product-1.jpg',
+    necklace: './home/product-2.jpg',
+    glasses: './home/product-4.jpg',
+    bag: './home/product-3.jpg',
+  };
 
   async function buildPlaceholders(){
     try {
@@ -224,19 +231,48 @@ if (scrollHint) {
     }
   }
 
-  // Build placeholders for a given category (ring/necklace)
+  // Load image names for a category, try images.json then directory index fallback
+  async function loadImageNames(cat){
+    const base = `./home/${cat}/`;
+    // Try JSON first
+    try {
+      const res = await fetch(base + 'images.json');
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const text = await res.text();
+      const names = JSON.parse(text);
+      if (Array.isArray(names)) return { base, names };
+    } catch (e) {
+      // ignore and try fallback
+    }
+    // Fallback: parse directory listing
+    try {
+      const res = await fetch(base);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const html = await res.text();
+      const IMG_EXT = /\.(png|jpe?g|webp|gif|svg)$/i;
+      const hrefs = Array.from(html.matchAll(/href=\"([^\"]+)\"/g)).map(m => m[1]);
+      const names = hrefs.filter(h => IMG_EXT.test(h));
+      if (names.length) return { base, names };
+    } catch (e) {
+      // ignore
+    }
+    return null;
+  }
+
+  // Build placeholders for a given category
   async function buildPlaceholdersForCategory(cat){
     try {
       ringGrid.setAttribute('aria-busy', 'true');
       ringGrid.innerHTML = '';
-      const res = await fetch(`./home/${cat}/images.json`);
-      const names = await res.json();
+      const result = await loadImageNames(cat);
+      if (!result) throw new Error('未能加载图片列表: ' + cat);
+      const { base, names } = result;
       const fragment = document.createDocumentFragment();
       names.forEach((name, i) => {
         const tile = document.createElement('div');
         tile.className = 'tile';
         const img = document.createElement('img');
-        img.dataset.src = `./home/${cat}/` + name;
+        img.dataset.src = base + name;
         img.alt = `${cat}-${i}`;
         img.style.transitionDelay = (40 * (i % 25)) + 'ms';
         tile.appendChild(img);
@@ -305,16 +341,24 @@ if (scrollHint) {
     placeholdersBuilt = false;
     await buildPlaceholdersForCategory(cat);
     ensureImagesLoaded();
-    if (productImg) {
-      productImg.src = cat === 'ring' ? './home/product-1.jpg' : './home/product-2.jpg';
+    if (productImg && PRODUCT_MAP[cat]) {
+      productImg.src = PRODUCT_MAP[cat];
     }
     if (inView) {
       revealTimer = setTimeout(() => setRevealState(true), REVEAL_DELAY_MS);
     }
   }
 
-  function onPrev(){ switchCategory(currentCategory === 'necklace' ? 'ring' : 'necklace'); }
-  function onNext(){ switchCategory(currentCategory === 'ring' ? 'necklace' : 'ring'); }
+  function onPrev(){
+    const idx = CATEGORIES.indexOf(currentCategory);
+    const nextIdx = (idx - 1 + CATEGORIES.length) % CATEGORIES.length;
+    switchCategory(CATEGORIES[nextIdx]);
+  }
+  function onNext(){
+    const idx = CATEGORIES.indexOf(currentCategory);
+    const nextIdx = (idx + 1) % CATEGORIES.length;
+    switchCategory(CATEGORIES[nextIdx]);
+  }
   if (prevBtn) prevBtn.addEventListener('click', onPrev);
   if (nextBtn) nextBtn.addEventListener('click', onNext);
 })();
