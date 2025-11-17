@@ -211,7 +211,7 @@ body::before { content: ""; position: fixed; inset: 0; background: url("home/bg.
 @keyframes shimmer{to{transform:translateX(100%)}}
 
 .ring-category .chips{max-width:1500px; margin:22px auto 36px; padding:0 28px; display:flex; flex-wrap:wrap; gap:12px}
-.ring-category .chip{padding:8px 16px; background:var(--chip); border:1px solid #2a2a2a; color:#e5e5e5; border-radius:18px; font-size:14px}
+.ring-category .chip{padding:8px 16px; background:var(--chip); border:1px solid #2a2a2a; color:#e5e5e5; border-radius:18px; font-size:14px; text-decoration:none; display:inline-block}
 .ring-category .chip:hover{border-color:#555}
 
 @media (max-width:1400px){

@@ -12,14 +12,14 @@
       html,body{height:100%}
       body{margin:0; background:var(--bg); color:var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial}
 
-      /* Header: same as categoryRing.html */
-      .site-nav{display:flex; align-items:center; justify-content:space-between; padding:18px 28px;}
-      .brand{display:flex; flex-direction:column; gap:6px}
-      .brand .logo{font-weight:900; letter-spacing:1px}
-      .brand .sub{font-size:12px; color:#b3b3b3; opacity:.9}
-      .menu{display:flex; gap:24px}
-      .menu a{color:#cfcfcf; text-decoration:none; font-size:14px}
-      .menu a:hover{color:#fff}
+/* Top site nav (like homeLanding), solid black background to hide page bg image */
+.site-nav { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: 18px 28px; background: #000; color: #fff; border-bottom: 1px solid #1f1f1f; }
+.site-nav .brand { display: flex; flex-direction: column; gap: 6px; }
+.site-nav .brand .logo { font-weight: 900; letter-spacing: 1px; font-size: 28px; }
+.site-nav .brand .sub { font-size: 12px; color: #b0b0b0; }
+.site-nav .menu { display: flex; gap: 24px; }
+.site-nav .menu a { color: #cfcfcf; text-decoration: none; font-size: 14px; }
+.site-nav .menu a:hover { color: #fff; }
 
       /* Hero section */
       .hero{max-width:var(--maxw); margin:0 auto; padding:20px 28px 28px; display:grid; grid-template-columns: 1.1fr 1fr; gap:28px; align-items:center}
@@ -47,14 +47,16 @@
       /* Large gallery grid */
       .gallery{max-width:var(--maxw); margin:0 auto; padding:0 28px}
       .grid{display:grid; grid-template-columns:repeat(10, 1fr); gap:8px}
-      .grid .tile{border-radius:4px}
+      .grid .tile{border-radius:4px; cursor:pointer}
 
       /* How-to steps */
       .how{max-width:var(--maxw); margin:52px auto 0; padding:0 28px}
-      .steps{display:grid; grid-template-columns:repeat(3, 1fr); gap:32px; align-items:start}
-      .step{background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:18px}
-      .step .thumb{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:12px}
+      .steps{display:grid; grid-template-columns:repeat(3, 1fr); grid-auto-rows:1fr; gap:32px; align-items:stretch}
+      .step{background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:18px; display:flex; flex-direction:column; height:100%}
+      .step .thumb{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:12px; height:420px; overflow:hidden}
       .step .thumb .tile{aspect-ratio:1/1}
+      .step .example{aspect-ratio:1/1; max-height:420px; border-radius:8px; overflow:hidden; margin-bottom:12px}
+      .step .example img{width:100%; height:100%; object-fit:cover; display:block}
       .step h3{font-size:22px; font-weight:800; margin:6px 0}
       .step p{color:#cfcfcf; font-size:14px; line-height:1.6}
 
@@ -68,13 +70,32 @@
       .plan{background:#0f0f0f; border:1px solid #2a2a2a; border-radius:12px; padding:18px}
       .plan h4{font-size:18px; font-weight:800; margin:6px 0 12px}
       .price{font-size:20px; font-weight:700; margin-bottom:12px}
+      .description{font-size:14px; margin-bottom:12px}
       .plan ul{list-style:none; padding-left:0; margin:0; color:#cfcfcf}
       .plan ul li{padding:6px 0; border-top:1px dashed #222}
+
+      /* Modal popup (image preview with details) */
+      .modal{position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:1000}
+      .modal.open{display:flex}
+      .modal .overlay{position:absolute; inset:0; background:rgba(0,0,0,.6)}
+      .modal .dialog{position:relative; background:#fff; color:#000; width:90%; max-width:1000px; border-radius:12px; padding:28px; box-shadow:0 20px 60px rgba(0,0,0,.35)}
+      .modal .close{position:absolute; top:12px; right:12px; background:transparent; border:none; font-size:28px; line-height:1; cursor:pointer; color:#666}
+      .modal .content{display:grid; grid-template-columns: 1.1fr 1fr; gap:32px; align-items:start}
+      .modal .left img{width:100%; height:auto; border-radius:8px}
+      .modal .right .title{font-size:26px; font-weight:900; line-height:1.1; margin:0 0 24px}
+      .modal .right .label{font-size:20px; font-weight:800; margin:12px 0 10px}
+      .modal .right .ref-thumb{width:120px; height:120px; border-radius:10px; overflow:hidden; background:#eee; margin-bottom:14px}
+      .modal .right .ref-thumb img{width:100%; height:100%; object-fit:cover}
+      .modal .right .info{display:grid; gap:10px; margin:12px 0 22px}
+      .modal .right .info .row{font-size:18px}
+      .modal .right .cta{display:inline-block; background:var(--accent); color:#fff; padding:16px 24px; border-radius:8px; font-weight:800; text-decoration:none; font-size:20px}
 
       @media (max-width:1200px){
         .hero{grid-template-columns: 1fr}
         .plans{grid-template-columns:1fr 1fr}
         .grid{grid-template-columns:repeat(6,1fr)}
+        .step .thumb{grid-template-columns:repeat(3,1fr); height:280px}
+        .step .example{max-height:280px}
       }
     </style>
   </head>
@@ -82,14 +103,14 @@
     <!-- Header (same as categoryRing.html) -->
     <header class="site-nav">
       <div class="brand">
-        <div class="logo">DREAMBRAND</div>
+        <div class="logo"><a href="https://dreambrand.studio" style="color:inherit; text-decoration:none;">DREAMBRAND</a></div>
         <div class="sub">Launch better and faster, delivering visuals that sell.</div>
       </div>
       <nav class="menu">
-        <a href="#">Create</a>
-        <a href="#">Gallery</a>
-        <a href="#">Explore</a>
-        <a href="#">Log in</a>
+        <a href="https://ai.dreambrand.studio/tools/inspiration">Create</a>
+        <a href="https://ai.dreambrand.studio/space/avator">Gallery</a>
+        <a href="https://ai.dreambrand.studio/">Explore</a>
+        <a href="https://ai.dreambrand.studio/signin">Log in</a>
       </nav>
     </header>
 
@@ -98,31 +119,14 @@
       <div>
         <h1>Beautiful Cap photos, without expensive photo shoots</h1>
         <p>Create studio-quality product images and viral visuals in seconds. Each AI-trained template is optimized for scene, model, and vibe — delivering visuals that truly sell.</p>
-        <a class="cta" href="#">Get 10 free photos every month</a>
+        <a class="cta" href="https://ai.dreambrand.studio/signup">Get 10 free photos every month</a>
       </div>
-      <div class="mosaic" aria-hidden="true">
-        <div class="tile"><img src="./home/ring/23963774120908805.png" alt="tile"/></div>
-        <div class="tile"><img src="./home/ring/23963774484240389.png" alt="tile"/></div>
-        <div class="tile"><img src="./home/ring/23963774672459781.png" alt="tile"/></div>
-        <div class="tile"><img src="./home/ring/23963774817556485.png" alt="tile"/></div>
-        <div class="tile"><img src="./home/ring/23963774999746565.png" alt="tile"/></div>
-        <div class="tile"><img src="./home/ring/23963775480387589.png" alt="tile"/></div>
-        <div class="tile"><img src="./home/ring/23964031954475013.png" alt="tile"/></div>
-        <div class="tile"><img src="./home/ring/23964032227497989.png" alt="tile"/></div>
-        <div class="tile"><img src="./home/ring/23964032558061573.png" alt="tile"/></div>
-        <div class="tile"><img src="./home/ring/23964032655579141.png" alt="tile"/></div>
-        <div class="tile"><img src="./home/ring/23964032883513349.png" alt="tile"/></div>
-        <div class="tile"><img src="./home/ring/23964033220237317.png" alt="tile"/></div>
-        <div class="tile"><img src="./home/ring/23964033557878789.png" alt="tile"/></div>
-        <div class="tile"><img src="./home/ring/23964054728103941.png" alt="tile"/></div>
-        <div class="tile"><img src="./home/ring/23964267866249221.png" alt="tile"/></div>
-        <div class="tile"><img src="./home/ring/23964268490020869.png" alt="tile"/></div>
-      </div>
+      <div class="mosaic" id="capMosaic" aria-hidden="true"></div>
     </section>
 
     <!-- Logos strip -->
     <section class="center-strip">      
-        <img src="./home/cap-1.png" alt="brand1"/>
+        <img src="./home/cap-1.jpg" alt="brand1"/>
     </section>
 
     <!-- Centered section title -->
@@ -130,72 +134,51 @@
       <h2>Cap AI product photos for every scent, mood, and occasion</h2>
     </div>
 
-    <!-- Large mosaic gallery -->
+    <!-- Large mosaic gallery (load from home/bag/cap/dynamic) -->
     <section class="gallery">
-      <div class="grid">
-        <div class="tile"><img src="./home/necklace/24023360732157957.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023360741988357.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023360745527301.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023360750376965.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023360764270597.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023360887347205.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023360895342597.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023360912381957.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023360998103045.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023361043716101.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023361269553157.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023361286723589.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023361387255813.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023361402591237.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023361603524613.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023361608767493.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023361933170693.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023362283788293.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023362814892037.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023363706312709.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023363721779205.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023364789229573.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023365391898629.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023365988276229.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023366326441989.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023366444537861.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023366498408453.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023366700521477.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023366822025221.png" alt="necklace"/></div>
-        <div class="tile"><img src="./home/necklace/24023367634933765.png" alt="necklace"/></div>
-      </div>
+      <div class="grid" id="capDynamicGallery"></div>
     </section>
+
+    <!-- Image details modal -->
+    <div class="modal" id="imageModal" aria-hidden="true">
+      <div class="overlay" data-close></div>
+      <div class="dialog">
+        <button class="close" aria-label="Close" data-close>&times;</button>
+        <div class="content">
+          <div class="left">
+            <img id="modalMainImage" src="" alt="Selected image"/>
+          </div>
+          <div class="right">
+            <div class="title">Standing on a wooden table, surrounded by vanilla beans, product photography</div>
+            <div class="label">Reference image</div>
+            <div class="ref-thumb"><img id="modalThumb" src="" alt="Reference"/></div>
+            <div class="info">
+              <div class="row">Dimensions 2048 × 2048</div>
+              <div class="row">Generation mode GENERATE+</div>
+            </div>
+            <a class="cta" href="https://ai.dreambrand.studio/tools/inspiration" target="_blank" rel="noopener">Use this template</a>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- How-to steps -->
     <section class="how">
       <h2 style="text-align:center; font-size:28px; font-weight:800; margin:0 0 18px">How to get beautiful Cap photos & Viral Videos</h2>
       <div class="steps">
         <div class="step">
-          <div class="thumb">
-            <div class="tile"><img src="./home/product-1.jpg" alt="thumb"/></div>
-            <div class="tile"><img src="./home/product-2.jpg" alt="thumb"/></div>
-            <div class="tile"><img src="./home/pay-5.jpg" alt="thumb"/></div>
-            <div class="tile"><img src="./home/pay-6.jpg" alt="thumb"/></div>
-          </div>
+          <div class="thumb" id="capThumbStatic"></div>
           <h3>1. Choose background</h3>
           <p>Pick from 100+ themes & scenes. Different vibes to match your brand and product.</p>
         </div>
         <div class="step">
-          <div class="thumb">
-            <div class="tile"><img src="./home/pay-7.jpg" alt="thumb"/></div>
-            <div class="tile"><img src="./home/pay-8.jpg" alt="thumb"/></div>
-            <div class="tile"><img src="./home/pay-9.jpg" alt="thumb"/></div>
-            <div class="tile"><img src="./home/pay-10.jpg" alt="thumb"/></div>
-          </div>
+          <div class="thumb" id="capThumbDynamic"></div>
           <h3>2. Choose vibe & models</h3>
           <p>Select the mood and model type. AI sets the best scene for your product.</p>
         </div>
         <div class="step">
-          <div class="thumb">
-            <div class="tile"><img src="./home/success_stories_01.png" alt="thumb"/></div>
-            <div class="tile"><img src="./home/success_stories_02.png" alt="thumb"/></div>
-            <div class="tile"><img src="./home/success_stories_03.png" alt="thumb"/></div>
-            <div class="tile"><img src="./home/success_stories_04.png" alt="thumb"/></div>
+          <div >
+            <div class="example"><img src="./home/example-2.jpg" alt="thumb"/></div>
           </div>
           <h3>3. Get product photos & Viral videos</h3>
           <p>AI generates stunning photos and videos instantly. Replace backgrounds to fit your perfect vibe.</p>
@@ -206,11 +189,11 @@
     <!-- Pricing section -->
     <section class="pricing">
       <h2 style="text-align:center; font-size:28px; font-weight:800; margin:0 0 18px">Get beautiful product photos in seconds</h2>
-      <div class="switch"><div class="seg"><a class="active" href="#">Pay per month</a><a href="#">Save 30%</a></div></div>
+      <!-- <div class="switch"><div class="seg"><a class="active" href="#">Pay per month</a></div></div> -->
       <div class="plans">
         <div class="plan">
           <h4>Free</h4>
-          <div class="price">Free</div>
+          <div class="description">For solo innovators</div>
           <ul>
             <li>✔ 3 Templates</li>
             <li>✔ Basic Background Swap</li>
@@ -250,6 +233,99 @@
         </div>
       </div>
     </section>
-
+  </br></br></br>
   </body>
  </html>
+    <script>
+      (function(){
+        const params = new URLSearchParams(window.location.search);
+        const allowed = ['ring','necklace','glasses','bag'];
+        const catParam = (params.get('cat') || 'ring').toLowerCase();
+        const cat = allowed.includes(catParam) ? catParam : 'ring';
+
+        const IMG_EXT = /\.(png|jpe?g|webp|gif|svg)$/i;
+
+        async function loadNames(base){
+          // Try images.json first
+          try{
+            const res = await fetch(base + 'images.json');
+            if(!res.ok) throw new Error('HTTP '+res.status);
+            const text = await res.text();
+            const data = JSON.parse(text);
+            if(Array.isArray(data)) return data;
+          }catch(e){/* ignore */}
+          // Fallback: parse directory index
+          try{
+            const res = await fetch(base);
+            if(!res.ok) throw new Error('HTTP '+res.status);
+            const html = await res.text();
+            const hrefs = Array.from(html.matchAll(/href=\"([^\"]+)\"/g)).map(m=>m[1]);
+            const names = hrefs.filter(h=>IMG_EXT.test(h));
+            return names;
+          }catch(e){/* ignore */}
+          return [];
+        }
+
+        function createTile(src, alt){
+          const tile = document.createElement('div');
+          tile.className = 'tile';
+          const img = document.createElement('img');
+          img.src = src;
+          img.alt = alt;
+          tile.appendChild(img);
+          return tile;
+        }
+
+        function openModal(src){
+          const modal = document.getElementById('imageModal');
+          const main = document.getElementById('modalMainImage');
+          const thumb = document.getElementById('modalThumb');
+          if(modal && main && thumb){
+            main.src = src;
+            thumb.src = src;
+            modal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+          }
+        }
+
+        function closeModal(){
+          const modal = document.getElementById('imageModal');
+          if(modal){
+            modal.classList.remove('open');
+            document.body.style.overflow = '';
+          }
+        }
+
+        // Close handlers (overlay, close button, ESC)
+        document.addEventListener('click', (e)=>{
+          const target = e.target;
+          if(target && target.hasAttribute && target.hasAttribute('data-close')){
+            closeModal();
+          }
+        });
+        document.addEventListener('keydown', (e)=>{
+          if(e.key === 'Escape') closeModal();
+        });
+
+        async function populate(containerId, base, limit){
+          const container = document.getElementById(containerId);
+          if(!container) return;
+          const names = await loadNames(base);
+          const list = names.slice(0, limit);
+          const fragment = document.createDocumentFragment();
+          list.forEach((name, i)=>{
+            const tile = createTile(base + name, `${base}-tile-${i}`);
+            tile.addEventListener('click', ()=> openModal(base + name));
+            fragment.appendChild(tile);
+          });
+          container.innerHTML = '';
+          container.appendChild(fragment);
+        }
+
+        populate('capMosaic', `./home/${cat}/`, 16);
+        populate('capThumbStatic', `./home/${cat}/cap/static/`, 9);
+        populate('capThumbDynamic', `./home/${cat}/cap/`, 9);
+        // Always load dynamic gallery from bag/cap/dynamic
+        populate('capDynamicGallery', `./home/${cat}/cap/dynamic/`, 40);
+      })();
+    </script>
