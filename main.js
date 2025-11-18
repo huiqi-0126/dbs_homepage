@@ -1,12 +1,12 @@
 // Content data extracted from Next code constants
 const dreamBrandList = [
   {
-    link: "./home/brand-1@2x.png",
+    link: "./home/brand-1@2x.jpg",
     title: "AI - Driven Design",
     text: "Our advanced AI system swiftly transforms your ideas into distinctive jewelry designs by seamlessly blending current trends, your unique style, and your audience's preferences. Through an intuitive interface, you can effortlessly input your concepts and collaborate with us to bring your vision to life with remarkable speed. Streamlined, efficient, and precisely tailored to your creative vision!",
   },
   {
-    link: "./home/brand-2@2x.png",
+    link: "./home/brand-2@2x.jpg",
     title: "Streamlined Supply Chain",
     text: "We offer a comprehensive supply chain solution in collaboration with premier Guangzhou manufacturers, ensuring efficient production and global distribution. Our seamless dropshipping model allows you to focus exclusively on design while we manage all operational aspects. Eliminate inventory concerns and logistical complexities—entrust the entire process to us and witness your creations effortlessly reaching customers worldwide.",
   },
@@ -19,9 +19,9 @@ const dreamBrandList = [
 
 const jewelryList = [
   { link: "./home/jewelry-1@2x.png", text: "Grace Your Wrists with Allure", title: "Bracelets" },
-  { link: "./home/jewelry-2@2x.png", text: "Embellish Your Fingers with Style", title: "Rings" },
+  { link: "./home/jewelry-2@2x.jpg", text: "Embellish Your Fingers with Style", title: "Rings" },
   { link: "./home/jewelry-3@2x.png", text: "Frame Your Face with Beauty", title: "Earrings" },
-  { link: "./home/jewelry-4@2x.png", text: "Adorn Your Neckline with Elegance", title: "Necklaces -" },
+  { link: "./home/jewelry-4@2x.jpg", text: "Adorn Your Neckline with Elegance", title: "Necklaces -" },
 ];
 
 // Render DreamBrand (map to original structure/classes)
@@ -86,11 +86,11 @@ if (soundBtn && bannerVideo && soundIcon) {
 
 // Success Stories data (from constants)
 const successStoriesList = [
-  { title: "Mom's $30K Side Gig", nickName: "- Amy, Full-time Mom and Jewelry Designer", desc: "\"Dream Brand Studio let me crush my entrepreneurial goals while being there for my family. Their platform made it a breeze to design,produce, and sell my personalized birthstone collection. It's not just a tool; it's a side-hustler's best friend.\"", info: { label: "Amy's Birthstone Success", value: ["- Sold 1,500 pieces in one month", "- Generated $30,000 in revenue"] }, image: { link: "./home/success_stories_03.png" } },
-  { title: "Eco-Startup's $100K Boost", nickName: "- Sarah, Eco-Friendly Jewelry Brand Founder", desc: "\"Dream Brand Studio took me from jewelry newbie to startup sensation. Their sustainable options and design templates helped me create buzz-worthy pieces in no time. From concept to funding, they had my back. It's not just a tool; it's a launchpad for entrepreneurs.\"", info: { label: "Sarah's Journey", value: ["- Featured on multiple sustainability blogs in 3 months", "- Secured $100,000 in seed funding"] }, image: { link: "./home/success_stories_02.png" } },
-  { title: "Nature's $50K Windfall", nickName: "- Mia, Independent Jewelry Designer", desc: "\"Dream Brand Studio didn't just bring my ideas to life; they supercharged my entire business. In 7 days flat, they turned my nature-inspired concepts into a full-blown collection that flew off the shelves during the holidays. This isn't just a platform;it's rocket fuel for designers' dreams.\"", info: { label: "Mia's Breakthrough", value: ["- Design completed in just 7 days", "-$50,000 revenue in 2 weeks during holiday season"] }, image: { link: "./home/success_stories_01.png" } },
-  { title: "24-Hour $75K Frenzy", nickName: "- Chloe, Lifestyle Influencer with 500K followers", desc: "\"Dream Brand Studio is the secret sauce for turning followers into dollars. Their AI designs and market testing nailed my audience's taste, leading to mind-blowing sales. This isn't just a platform;it's an influence amplifier on steroids.\"", info: { label: "Chloe's Influence Triumph", value: ["- Sold 2,000 pieces on Instagram in 24 hours", "- Raked in over $75,000 in sales"] }, image: { link: "./home/success_stories_04.png" } },
-  { title: "Old Brand's 40% Sales Surge", nickName: "- Robert Johnson, CEO of Johnson Jewels", desc: "\"Dream Brand Studio breathed new life into our century-old brand.Their trend analysis and AI tools helped us create a collection that resonated with younger buyers. We saw a 40% jump in online sales and became a hit with millennials. It's not just a platform; it's a bridge between tradition and innovation.\"", info: { label: "Johnson Jewels' Rejuvenation", value: ["- Launched trendy capsule collection", "- 40% increase in online sales within 2 months"] }, image: { link: "./home/success_stories_05.png" } },
+  { title: "Mom's $30K Side Gig", nickName: "- Amy, Full-time Mom and Jewelry Designer", desc: "\"Dream Brand Studio let me crush my entrepreneurial goals while being there for my family. Their platform made it a breeze to design,produce, and sell my personalized birthstone collection. It's not just a tool; it's a side-hustler's best friend.\"", info: { label: "Amy's Birthstone Success", value: ["- Sold 1,500 pieces in one month", "- Generated $30,000 in revenue"] }, image: { link: "./home/success_stories_03.jpg" } },
+  { title: "Eco-Startup's $100K Boost", nickName: "- Sarah, Eco-Friendly Jewelry Brand Founder", desc: "\"Dream Brand Studio took me from jewelry newbie to startup sensation. Their sustainable options and design templates helped me create buzz-worthy pieces in no time. From concept to funding, they had my back. It's not just a tool; it's a launchpad for entrepreneurs.\"", info: { label: "Sarah's Journey", value: ["- Featured on multiple sustainability blogs in 3 months", "- Secured $100,000 in seed funding"] }, image: { link: "./home/success_stories_02.jpg" } },
+  { title: "Nature's $50K Windfall", nickName: "- Mia, Independent Jewelry Designer", desc: "\"Dream Brand Studio didn't just bring my ideas to life; they supercharged my entire business. In 7 days flat, they turned my nature-inspired concepts into a full-blown collection that flew off the shelves during the holidays. This isn't just a platform;it's rocket fuel for designers' dreams.\"", info: { label: "Mia's Breakthrough", value: ["- Design completed in just 7 days", "-$50,000 revenue in 2 weeks during holiday season"] }, image: { link: "./home/success_stories_01.jpg" } },
+  { title: "24-Hour $75K Frenzy", nickName: "- Chloe, Lifestyle Influencer with 500K followers", desc: "\"Dream Brand Studio is the secret sauce for turning followers into dollars. Their AI designs and market testing nailed my audience's taste, leading to mind-blowing sales. This isn't just a platform;it's an influence amplifier on steroids.\"", info: { label: "Chloe's Influence Triumph", value: ["- Sold 2,000 pieces on Instagram in 24 hours", "- Raked in over $75,000 in sales"] }, image: { link: "./home/success_stories_04.jpg" } },
+  { title: "Old Brand's 40% Sales Surge", nickName: "- Robert Johnson, CEO of Johnson Jewels", desc: "\"Dream Brand Studio breathed new life into our century-old brand.Their trend analysis and AI tools helped us create a collection that resonated with younger buyers. We saw a 40% jump in online sales and became a hit with millennials. It's not just a platform; it's a bridge between tradition and innovation.\"", info: { label: "Johnson Jewels' Rejuvenation", value: ["- Launched trendy capsule collection", "- 40% increase in online sales within 2 months"] }, image: { link: "./home/success_stories_05.jpg" } },
 ];
 
 // Success Stories (Swiper with Cards effect, matching original)
@@ -231,32 +231,35 @@ if (scrollHint) {
     }
   }
 
-  // Load image names for a category, try images.json then directory index fallback
+  // 通过目录中的 images.json 清单读取图片文件名（不再解析目录 HTML）
   async function loadImageNames(cat){
     const base = `./home/${cat}/`;
-    // Try JSON first
+    const manifestUrl = base + 'images.json';
+    const IMG_EXT = /\.(png|jpe?g|webp|gif|svg)$/i;
+
     try {
-      const res = await fetch(base + 'images.json');
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const text = await res.text();
-      const names = JSON.parse(text);
-      if (Array.isArray(names)) return { base, names };
+      const res = await fetch(manifestUrl, { cache: 'no-cache' });
+      if (!res.ok) throw new Error('images.json HTTP ' + res.status);
+      const data = await res.json();
+      let names = [];
+      if (Array.isArray(data)) {
+        names = data;
+      } else if (Array.isArray(data.names)) {
+        names = data.names;
+      } else if (Array.isArray(data.images)) {
+        names = data.images;
+      } else if (Array.isArray(data.files)) {
+        names = data.files;
+      } else {
+        throw new Error('images.json 格式不支持');
+      }
+      names = names.filter(n => IMG_EXT.test(n));
+      if (!names.length) throw new Error('images.json 中没有图片文件');
+      return { base, names };
     } catch (e) {
-      // ignore and try fallback
+      console.error('读取 images.json 失败:', e);
+      return null;
     }
-    // Fallback: parse directory listing
-    try {
-      const res = await fetch(base);
-      if (!res.ok) throw new Error('HTTP ' + res.status);
-      const html = await res.text();
-      const IMG_EXT = /\.(png|jpe?g|webp|gif|svg)$/i;
-      const hrefs = Array.from(html.matchAll(/href=\"([^\"]+)\"/g)).map(m => m[1]);
-      const names = hrefs.filter(h => IMG_EXT.test(h));
-      if (names.length) return { base, names };
-    } catch (e) {
-      // ignore
-    }
-    return null;
   }
 
   // Build placeholders for a given category
@@ -386,7 +389,7 @@ if (scrollHint) {
   const flowLine = document.getElementById('flowLine');
   const stageItems = flowLine ? flowLine.querySelectorAll('.stage-item') : null;
   if (!img) return;
-  const slides = ['./home/flow1.png', './home/flow2.png', './home/flow3.png', './home/flow4.png'];
+  const slides = ['./home/flow1.jpg', './home/flow2.jpg', './home/flow3.jpg', './home/flow4.jpg'];
   let idx = slides.indexOf(img.getAttribute('src'));
   if (idx < 0) idx = 0;
 

@@ -3,7 +3,8 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Cap Photos - Dreambrand</title>
+    <meta name="description" content="we set out to bridge the gap between influencers and their dreams of owning a successful jewelry brand." />
+    <title>Dreambrand AI:Free AI design template for fasion | Dreambrand AI</title>
     <style>
       :root{
         --bg:#000; --text:#fff; --muted:#c8c8c8; --accent:#ff5a2f; --panel:#0f0f0f; --border:#222; --maxw:1500px;
@@ -246,15 +247,7 @@
         const IMG_EXT = /\.(png|jpe?g|webp|gif|svg)$/i;
 
         async function loadNames(base){
-          // Try images.json first
-          try{
-            const res = await fetch(base + 'images.json');
-            if(!res.ok) throw new Error('HTTP '+res.status);
-            const text = await res.text();
-            const data = JSON.parse(text);
-            if(Array.isArray(data)) return data;
-          }catch(e){/* ignore */}
-          // Fallback: parse directory index
+          // Parse directory index directly (images.json disabled)
           try{
             const res = await fetch(base);
             if(!res.ok) throw new Error('HTTP '+res.status);
@@ -322,10 +315,46 @@
           container.appendChild(fragment);
         }
 
+        // Populate gallery with images from remote API
+        async function populateFromApi(containerId, imageId, limit){
+          const container = document.getElementById(containerId);
+          if(!container) return;
+          try{
+            const url = `https://ai.dreambrand.studio/api/global/imageInfo?image_id=${imageId}`;
+            const res = await fetch(url);
+            if(!res.ok) throw new Error('HTTP '+res.status);
+            const json = await res.json();
+            const data = json && json.data ? json.data : {};
+            const base = 'https://ai.dreambrand.studio/';
+            console.log('=========', data);
+            let paths = [];
+            if(data.path) paths.push(data.path);
+            if(Array.isArray(data.images_desc)){
+              paths = paths.concat(data.images_desc.map(d=>d && d.path).filter(Boolean));
+            }
+            // Deduplicate and take first N
+            const unique = Array.from(new Set(paths));
+            const srcs = unique.slice(0, limit).map(p => new URL(p, base).href);
+            const fragment = document.createDocumentFragment();
+            srcs.forEach((src, i)=>{
+              const tile = createTile(src, `api-tile-${i}`);
+              tile.addEventListener('click', ()=> openModal(src));
+              fragment.appendChild(tile);N
+            });
+            container.innerHTML = '';
+            container.appendChild(fragment);
+          }catch(e){
+            // Fallback to local dynamic directory
+            console.warn('API load failed, falling back to local images:', e);
+            await populate(containerId, `./home/${cat}/cap/dynamic/`, limit);
+          }
+        }
+
         populate('capMosaic', `./home/${cat}/`, 16);
         populate('capThumbStatic', `./home/${cat}/cap/static/`, 9);
         populate('capThumbDynamic', `./home/${cat}/cap/`, 9);
-        // Always load dynamic gallery from bag/cap/dynamic
-        populate('capDynamicGallery', `./home/${cat}/cap/dynamic/`, 40);
+        // Load dynamic gallery from remote API (fallback to local if fails)        
+        // populate('capDynamicGallery', `./home/${cat}/cap/dynamic/`, 40);
+        populateFromApi('capDynamicGallery', '24121916411631621', 40);
       })();
     </script>
