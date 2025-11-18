@@ -191,20 +191,40 @@ body::before { content: ""; position: fixed; inset: 0; background: url("home/bg.
 .ring-category .title{font-weight:900; font-size:56px; line-height:1.08; letter-spacing:.2px}
 .ring-category .subtitle{color:#dadada; font-size:16px; line-height:1.6; margin-top:8px}
 
-.ring-category .stage{position:relative; width:1300px; margin:18px auto; padding:0 28px; display:flex; gap:24px; flex-wrap:nowrap}
+.ring-category .stage{position:relative; width:1380px; margin:18px auto; padding:0 28px; display:flex; gap:24px; flex-wrap:nowrap}
 .ring-category .category-nav{position:absolute; inset:0; display:flex; align-items:center; justify-content:space-between; pointer-events:none}
 .ring-category .category-nav .arrow{margin-right: -10px;pointer-events:auto; background:transparent; border:none; width:48px; height:48px; display:grid; place-items:center; cursor:pointer; opacity:.95}
 .ring-category .category-nav .arrow img{width:128px; height:128px; }
 .ring-category .category-nav .arrow:focus-visible{outline:2px solid #fff; outline-offset:4px}
-.ring-category .gallery{flex:0 0 60%; min-width:0; height:var(--stage-h); overflow:hidden;}
-.ring-category .product{flex:0 0 40%; min-width:0; display:flex; align-items:center; justify-content:center;}
+.ring-category .gallery{flex:0 0 62%; min-width:0; height:var(--stage-h); overflow:hidden;}
+.ring-category .product{flex:0 0 38%; min-width:0; display:flex; align-items:center; justify-content:center;}
 .ring-category .product-card{width:100%; height:var(--stage-h); background:#fff; border-radius:8px; display:flex; align-items:center; justify-content:center}
 .ring-category .product-card img{max-width:100%; max-height:100%; object-fit:contain; border-radius:8px;}
 
-.ring-category .grid{display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:6px; height:100%;}
+.ring-category .grid{display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:6px; height:100%;}
 .ring-category .tile{position:relative; width:100%; aspect-ratio:1/1; overflow:hidden; border-radius:6px; background:#121212}
-.ring-category .tile img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:translateY(16px) scale(1.02); filter:blur(6px); transition:opacity .5s ease, transform .5s ease, filter .8s ease}
+.ring-category .tile img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:translateY(16px) scale(1.02); filter:blur(6px); transition:opacity 1.2s ease, transform 1.2s ease, filter 1.4s ease; border-radius:inherit}
 .ring-category .tile.revealed img{opacity:1; transform:translateY(0) scale(1); filter:blur(0)}
+
+/* Emphasize: slowly enlarge and float above neighbors (one at a time) */
+.ring-category .tile.cycle{z-index:20; overflow:visible; animation:emphasizeFloat 1.0s ease-in-out both; transform-origin:center; will-change:transform}
+.ring-category .tile.cycle-down{z-index:20; overflow:visible; animation:emphasizeFloatDown 1.0s ease-in-out both; transform-origin:center; will-change:transform}
+.ring-category .tile.cycle img, .ring-category .tile.cycle-down img{filter:drop-shadow(0 22px 40px rgba(0,0,0,.45)) brightness(1.06)}
+@keyframes emphasizeFloat{
+  0%{transform:scale(1) translateY(0)}
+  40%{transform:scale(1.18) translateY(-8px)}
+  75%{transform:scale(1.30) translateY(-16px)}
+  100%{transform:scale(1) translateY(0)}
+}
+
+@keyframes emphasizeFloatDown{
+  0%{transform:scale(1) translateY(0)}
+  40%{transform:scale(1.18) translateY(8px)}
+  75%{transform:scale(1.30) translateY(16px)}
+  100%{transform:scale(1) translateY(0)}
+}
+
+/* Slow staggered reveal only (no flip) */
 
 .ring-category .tile::before{content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.06), rgba(255,255,255,0)); transform:translateX(-100%); animation:shimmer 1.2s ease-in-out infinite;}
 .ring-category .tile.loaded::before{display:none}
@@ -251,3 +271,6 @@ body::before { content: ""; position: fixed; inset: 0; background: url("home/bg.
 .flow .down{display:flex; justify-content:center; align-items:center; margin-top:8px}
 .flow .down::after{content:""; width:12px; height:12px; border-right:3px solid var(--blue); border-bottom:3px solid var(--blue); transform:rotate(45deg)}
 @media (max-width:1200px){ .flow .stage{flex-direction:column} }
+
+      .plan h4{font-size:18px; font-weight:800; margin:6px 0 12px; text-align:center;}
+      .price{font-size:20px; font-weight:700; margin-bottom:12px; text-align:center;}

@@ -194,7 +194,7 @@ if (scrollHint) {
   const nextBtn = document.getElementById('catNext');
   if (!ringSection || !ringGrid) return;
 
-  const REVEAL_DELAY_MS = 500; // 每次进入视口后延时5秒
+  const REVEAL_DELAY_MS = 500; // 进入视口后延时
   let placeholdersBuilt = false;
   let revealTimer = null;
   let inView = false;
@@ -219,7 +219,7 @@ if (scrollHint) {
         const img = document.createElement('img');
         img.dataset.src = './home/ring/' + name; // 延迟加载
         img.alt = 'ring-' + i;
-        img.style.transitionDelay = (40 * (i % 25)) + 'ms';
+        img.style.transitionDelay = (120 * (i % 25)) + 'ms';
         tile.appendChild(img);
         fragment.appendChild(tile);
       });
@@ -277,7 +277,7 @@ if (scrollHint) {
         const img = document.createElement('img');
         img.dataset.src = base + name;
         img.alt = `${cat}-${i}`;
-        img.style.transitionDelay = (40 * (i % 25)) + 'ms';
+        img.style.transitionDelay = (120 * (i % 25)) + 'ms';
         tile.appendChild(img);
         fragment.appendChild(tile);
       });
@@ -316,6 +316,33 @@ if (scrollHint) {
     tiles.forEach(t => t.classList.add('revealed'));
   }
 
+  // 连续随机“慢慢放大并浮到最上层”的循环动画（一次一张）
+  let pulseController = null;
+  function startPulseCycle(controller){
+    const run = () => {
+      if (!controller || controller.aborted) return;
+      const tiles = ringGrid.querySelectorAll('.tile');
+      if (!tiles.length) { setTimeout(run, 1000); return; }
+      const idx = Math.floor(Math.random() * tiles.length);
+      const tile = tiles[idx];
+      const img = tile.querySelector('img');
+      if (!img || !img.complete) { setTimeout(run, 600); return; }
+      // 顶排向下浮动，其它保持向上
+      const arr = Array.from(tiles);
+      const minTop = Math.min(...arr.map(t => t.offsetTop));
+      const cls = (tile.offsetTop <= minTop + 1) ? 'cycle-down' : 'cycle';
+      tile.classList.add(cls);
+      const onEnd = (e) => {
+        if (e.target !== tile) return; // 只响应 tile 的强调动画结束
+        tile.classList.remove(cls);
+        tile.removeEventListener('animationend', onEnd);
+        setTimeout(run, 650); // 间隔后切换下一张（更快）
+      };
+      tile.addEventListener('animationend', onEnd);
+    };
+    run();
+  }
+
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       inView = entry.isIntersecting;
@@ -325,10 +352,13 @@ if (scrollHint) {
           ensureImagesLoaded();
           if (revealTimer) clearTimeout(revealTimer);
           revealTimer = setTimeout(() => setRevealState(true), REVEAL_DELAY_MS);
+          // 进入视口后启动随机脉冲动画
+          if (!pulseController) { pulseController = { aborted: false }; startPulseCycle(pulseController); }
         })();
       } else {
         if (revealTimer) { clearTimeout(revealTimer); revealTimer = null; }
         setRevealState(false); // 离开视口时重置，保证下次进入再显现
+        if (pulseController) { pulseController.aborted = true; pulseController = null; }
       }
     });
   }, { threshold: 0.6 });
@@ -349,6 +379,10 @@ if (scrollHint) {
     }
     if (inView) {
       revealTimer = setTimeout(() => setRevealState(true), REVEAL_DELAY_MS);
+      // 切换分类后重启随机脉冲动画
+      if (pulseController) { pulseController.aborted = true; pulseController = null; }
+      pulseController = { aborted: false };
+      startPulseCycle(pulseController);
     }
   }
 
