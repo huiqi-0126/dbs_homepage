@@ -191,17 +191,17 @@ body::before { content: ""; position: fixed; inset: 0; background: url("home/bg.
 .ring-category .title{font-weight:900; font-size:56px; line-height:1.08; letter-spacing:.2px}
 .ring-category .subtitle{color:#dadada; font-size:16px; line-height:1.6; margin-top:8px}
 
-.ring-category .stage{position:relative; max-width:1500px; margin:18px auto; padding:0 28px; display:flex; gap:24px}
+.ring-category .stage{position:relative; width:1300px; margin:18px auto; padding:0 28px; display:flex; gap:24px; flex-wrap:nowrap}
 .ring-category .category-nav{position:absolute; inset:0; display:flex; align-items:center; justify-content:space-between; pointer-events:none}
 .ring-category .category-nav .arrow{margin-right: -10px;pointer-events:auto; background:transparent; border:none; width:48px; height:48px; display:grid; place-items:center; cursor:pointer; opacity:.95}
 .ring-category .category-nav .arrow img{width:128px; height:128px; }
 .ring-category .category-nav .arrow:focus-visible{outline:2px solid #fff; outline-offset:4px}
-.ring-category .gallery{flex:1 1 60%; height:var(--stage-h); overflow:hidden;}
-.ring-category .product{flex:1 1 40%; display:flex; align-items:center; justify-content:center;}
+.ring-category .gallery{flex:0 0 60%; min-width:0; height:var(--stage-h); overflow:hidden;}
+.ring-category .product{flex:0 0 40%; min-width:0; display:flex; align-items:center; justify-content:center;}
 .ring-category .product-card{width:100%; height:var(--stage-h); background:#fff; border-radius:8px; display:flex; align-items:center; justify-content:center}
 .ring-category .product-card img{max-width:100%; max-height:100%; object-fit:contain; border-radius:8px;}
 
-.ring-category .grid{display:grid; grid-template-columns:repeat(6, 1fr); gap:6px; height:100%;}
+.ring-category .grid{display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:6px; height:100%;}
 .ring-category .tile{position:relative; width:100%; aspect-ratio:1/1; overflow:hidden; border-radius:6px; background:#121212}
 .ring-category .tile img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:translateY(16px) scale(1.02); filter:blur(6px); transition:opacity .5s ease, transform .5s ease, filter .8s ease}
 .ring-category .tile.revealed img{opacity:1; transform:translateY(0) scale(1); filter:blur(0)}
@@ -215,7 +215,7 @@ body::before { content: ""; position: fixed; inset: 0; background: url("home/bg.
 .ring-category .chip:hover{border-color:#555}
 
 @media (max-width:1400px){
-  .ring-category .grid{grid-template-columns:repeat(5, 1fr)}
+  .ring-category .grid{grid-template-columns:repeat(5, minmax(0, 1fr))}
   .ring-category .title{font-size:48px}
 }
 @media (max-width:1200px){

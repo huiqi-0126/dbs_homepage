@@ -49,6 +49,10 @@
       .gallery{max-width:var(--maxw); margin:0 auto; padding:0 28px}
       .grid{display:grid; grid-template-columns:repeat(10, 1fr); gap:8px}
       .grid .tile{border-radius:4px; cursor:pointer}
+      /* Skeleton placeholders for slow-loading gallery */
+      .tile.skeleton{position:relative; pointer-events:none; background:#121212}
+      .tile.skeleton::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.08), rgba(255,255,255,0)); transform:translateX(-100%); animation:shimmer 1.6s ease-in-out infinite}
+      @keyframes shimmer{100%{transform:translateX(100%)}}
 
       /* How-to steps */
       .how{max-width:var(--maxw); margin:52px auto 0; padding:0 28px}
@@ -150,7 +154,7 @@
             <img id="modalMainImage" src="" alt="Selected image"/>
           </div>
           <div class="right">
-            <div class="title">Standing on a wooden table, surrounded by vanilla beans, product photography</div>
+            <div id="apiPromptTitle" class="title">Standing on a wooden table, surrounded by vanilla beans, product photography</div>
             <div class="label">Reference image</div>
             <div class="ref-thumb"><img id="modalThumb" src="" alt="Reference"/></div>
             <div class="info">
@@ -179,7 +183,7 @@
         </div>
         <div class="step">
           <div >
-            <div class="example"><img src="./home/example-2.jpg" alt="thumb"/></div>
+            <div class="example"><img src="./home/example-3.jpg" alt="thumb"/></div>
           </div>
           <h3>3. Get product photos & Viral videos</h3>
           <p>AI generates stunning photos and videos instantly. Replace backgrounds to fit your perfect vibe.</p>
@@ -245,6 +249,8 @@
         const cat = allowed.includes(catParam) ? catParam : 'ring';
 
         const IMG_EXT = /\.(png|jpe?g|webp|gif|svg)$/i;
+        // Store API reference image URL (base + path) for modal thumb
+        let apiRefImageUrl = '';
 
         async function loadNames(base){
           // Parse directory index directly (images.json disabled)
@@ -275,7 +281,8 @@
           const thumb = document.getElementById('modalThumb');
           if(modal && main && thumb){
             main.src = src;
-            thumb.src = src;
+            // Use API reference image for the small thumb if available
+            thumb.src = apiRefImageUrl || src;
             modal.classList.add('open');
             document.body.style.overflow = 'hidden';
           }
@@ -315,18 +322,93 @@
           container.appendChild(fragment);
         }
 
+        // Helpers for skeleton rendering
+        function getGridColumnCount(container){
+          const style = window.getComputedStyle(container);
+          const cols = style.getPropertyValue('grid-template-columns');
+          const count = cols ? cols.split(' ').filter(Boolean).length : 10;
+          return count || 10;
+        }
+        function renderSkeleton(containerId, rows){
+          const container = document.getElementById(containerId);
+          if(!container) return;
+          const cols = getGridColumnCount(container);
+          const count = Math.max(1, rows) * Math.max(1, cols);
+          const fragment = document.createDocumentFragment();
+          for(let i=0;i<count;i++){
+            const sk = document.createElement('div');
+            sk.className = 'tile skeleton';
+            fragment.appendChild(sk);
+          }
+          container.innerHTML = '';
+          container.appendChild(fragment);
+        }
+        async function populateLocalProgressive(containerId, base, limit){
+          const container = document.getElementById(containerId);
+          if(!container) return;
+          const skeletons = Array.from(container.querySelectorAll('.tile.skeleton'));
+          const names = await loadNames(base);
+          const list = names.slice(0, limit);
+          list.forEach((name, i)=>{
+            const src = base + name;
+            const img = new Image();
+            img.src = src;
+            img.alt = `${base}-tile-${i}`;
+            img.onload = ()=>{
+              const tile = createTile(src, `${base}-tile-${i}`);
+              tile.addEventListener('click', ()=> openModal(src));
+              if(skeletons[i]) skeletons[i].replaceWith(tile); else container.appendChild(tile);
+            };
+          });
+        }
+
+        // Helper: fetch JSON with CORS-friendly fallback (only for dev localhost)
+        async function fetchJsonWithCors(url){
+          try{
+            const res = await fetch(url);
+            if(!res.ok) throw new Error('HTTP '+res.status);
+            return await res.json();
+          }catch(err){
+            const origin = (typeof window !== 'undefined' && window.location && window.location.origin) || '';
+            const isLocal = /^(https?:\/\/)(localhost|127\.0\.0\.1)/i.test(origin);
+            // Only attempt proxy fallback during local dev to avoid affecting production
+            if(!isLocal) throw err;
+            const candidates = [
+              u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+              u => 'https://cors.isomorphic-git.org/' + u
+            ];
+            for(const make of candidates){
+              try{
+                const proxyUrl = make(url);
+                const res2 = await fetch(proxyUrl);
+                if(!res2.ok) continue;
+                const text = await res2.text();
+                return JSON.parse(text);
+              }catch(e2){
+                // try next proxy
+              }
+            }
+            throw err;
+          }
+        }
+
         // Populate gallery with images from remote API
         async function populateFromApi(containerId, imageId, limit){
           const container = document.getElementById(containerId);
           if(!container) return;
           try{
             const url = `https://ai.dreambrand.studio/api/global/imageInfo?image_id=${imageId}`;
-            const res = await fetch(url);
-            if(!res.ok) throw new Error('HTTP '+res.status);
-            const json = await res.json();
+            const json = await fetchJsonWithCors(url);
             const data = json && json.data ? json.data : {};
-            const base = 'https://ai.dreambrand.studio/';
+            const base = 'https://image-cloud-1318759792.cos.na-siliconvalley.myqcloud.com/';
             console.log('=========', data);
+            // Update modal title from API prompt
+            const titleEl = document.getElementById('apiPromptTitle');
+            if(titleEl && typeof data.prompt === 'string' && data.prompt.trim()){
+              titleEl.textContent = data.prompt;
+            }
+            // Set reference image URL for modal thumb from API path
+            apiRefImageUrl = data && data.path ? new URL(data.path, base).href : '';
             let paths = [];
             if(data.path) paths.push(data.path);
             if(Array.isArray(data.images_desc)){
@@ -335,26 +417,43 @@
             // Deduplicate and take first N
             const unique = Array.from(new Set(paths));
             const srcs = unique.slice(0, limit).map(p => new URL(p, base).href);
-            const fragment = document.createDocumentFragment();
+            const skeletons = Array.from(container.querySelectorAll('.tile.skeleton'));
             srcs.forEach((src, i)=>{
-              const tile = createTile(src, `api-tile-${i}`);
-              tile.addEventListener('click', ()=> openModal(src));
-              fragment.appendChild(tile);N
+              const img = new Image();
+              img.src = src;
+              img.alt = `api-tile-${i}`;
+              img.onload = ()=>{
+                const tile = createTile(src, `api-tile-${i}`);
+                tile.addEventListener('click', ()=> openModal(src));
+                if(skeletons[i]) skeletons[i].replaceWith(tile); else container.appendChild(tile);
+              };
             });
-            container.innerHTML = '';
-            container.appendChild(fragment);
           }catch(e){
             // Fallback to local dynamic directory
             console.warn('API load failed, falling back to local images:', e);
-            await populate(containerId, `./home/${cat}/cap/dynamic/`, limit);
+            // Clear reference image URL when API fails
+            apiRefImageUrl = '';
+            await populateLocalProgressive(containerId, `./home/${cat}/cap/dynamic/`, limit);
           }
         }
 
         populate('capMosaic', `./home/${cat}/`, 16);
         populate('capThumbStatic', `./home/${cat}/cap/static/`, 9);
         populate('capThumbDynamic', `./home/${cat}/cap/`, 9);
-        // Load dynamic gallery from remote API (fallback to local if fails)        
+        // Load dynamic gallery from remote API (fallback to local if fails)
         // populate('capDynamicGallery', `./home/${cat}/cap/dynamic/`, 40);
-        populateFromApi('capDynamicGallery', '24121916411631621', 40);
+        // Render 4 rows of skeletons first (progressive loading)
+        renderSkeleton('capDynamicGallery', 4);
+
+        const imageIds = {
+          'glasses': '23765336454617093',
+          'ring': '23896722623059973',
+          'necklace': '23624485423044613',
+          'bag': '24121916411631621',
+          'cap': '24121916411631621' // Assuming 'cap' also uses the bag ID for now, or a default
+        };
+        const currentImageId = imageIds[cat] || imageIds['bag']; // Default to bag if cat not found
+
+        populateFromApi('capDynamicGallery', currentImageId, 40);
       })();
     </script>
