@@ -183,7 +183,7 @@
         </div>
         <div class="step">
           <div >
-            <div class="example"><img src="./home/example-3.jpg" alt="thumb"/></div>
+            <div class="example"><img id="examplePreview" src="./home/example-1.jpg" alt="thumb"/></div>
           </div>
           <h3>3. Get product photos & Viral videos</h3>
           <p>AI generates stunning photos and videos instantly. Replace backgrounds to fit your perfect vibe.</p>
@@ -298,6 +298,16 @@
         const allowed = ['ring','necklace','glasses','bag'];
         const catParam = (params.get('cat') || 'ring').toLowerCase();
         const cat = allowed.includes(catParam) ? catParam : 'ring';
+
+        // Map example image to category: ring→1, necklace→2, glasses→3, bag→4
+        const exampleMap = {
+          ring: './home/example-1.jpg',
+          necklace: './home/example-2.jpg',
+          glasses: './home/example-3.jpg',
+          bag: './home/example-4.jpg'
+        };
+        const exampleImg = document.getElementById('examplePreview') || document.querySelector('.how .step .example img');
+        if (exampleImg) exampleImg.src = exampleMap[cat] || exampleMap['ring'];
 
         const IMG_EXT = /\.(png|jpe?g|webp|gif|svg)$/i;
         // Store API reference image URL (base + path) for modal thumb
@@ -493,17 +503,17 @@
         // Load dynamic gallery from remote API (fallback to local if fails)
         // populate('capDynamicGallery', `./home/${cat}/cap/dynamic/`, 40);
         // Render 4 rows of skeletons first (progressive loading)
-        renderSkeleton('capDynamicGallery', 4);
+        renderSkeleton('capDynamicGallery', 5);
 
         const imageIds = {
           'glasses': '23765336454617093',
           'ring': '23896722623059973',
           'necklace': '23624485423044613',
           'bag': '24121916411631621',
-          'cap': '24121916411631621' // Assuming 'cap' also uses the bag ID for now, or a default
+          'cap': '24121916411631621' 
         };
         const currentImageId = imageIds[cat] || imageIds['bag']; // Default to bag if cat not found
 
-        populateFromApi('capDynamicGallery', currentImageId, 40);
+        populateFromApi('capDynamicGallery', currentImageId, 50);
       })();
     </script>
