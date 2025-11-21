@@ -423,7 +423,7 @@ if (scrollHint) {
   const flowLine = document.getElementById('flowLine');
   const stageItems = flowLine ? flowLine.querySelectorAll('.stage-item') : null;
   if (!img) return;
-  const slides = ['./home/flow1.jpg', './home/flow2.jpg', './home/flow3.jpg', './home/flow4.jpg'];
+  const slides = ['./home/flow1.gif', './home/flow2.gif', './home/flow3.gif', './home/flow4.gif'];
   let idx = slides.indexOf(img.getAttribute('src'));
   if (idx < 0) idx = 0;
 

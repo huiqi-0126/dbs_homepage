@@ -5,7 +5,7 @@
 }
 * { box-sizing: border-box; }
 html, body { height: 100%; overflow: hidden; }
-body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; color: var(--text); background: var(--bg); min-width: 1480px; }
+body { margin: 0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; color: var(--text); background: var(--bg); min-width: 1000px; }
 .site-header { position: sticky; top: 0; background: #fff; border-bottom: 1px solid #e5e7eb; display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; z-index: 10; }
 .logo-text { font-weight: 700; color: #f59e0b; }
 .nav a { color: #6b7280; text-decoration: none; margin: 0 8px; }
@@ -250,9 +250,8 @@ body::before { content: ""; position: fixed; inset: 0; background: url("home/bg.
   color:var(--text); background:var(--bg); width:100%;
   align-items:stretch; justify-content:flex-start;
 }
-.flow .stage{max-width:var(--maxw); margin:80px auto 0; padding:0 28px; display:flex; gap:36px; align-items:flex-start}
-.flow .copy{flex:1 1 54%; padding-top:8px}
-.flow .copy h1{font-size:36px; line-height:1.15; margin:0 0 16px; font-weight:900}
+.flow .stage{max-width:var(--maxw); margin:80px auto 0; padding:0 28px; display:flex; flex-direction:column; gap:36px; align-items:flex-start}
+.flow .stage h1{font-size:36px; line-height:1.15; margin:0 0 16px; font-weight:900}
 .flow .copy p{font-size:20px; line-height:1.55; color:#e6e6e6; margin:16px 0}
 .flow .copy p .emoji{font-size:26px}
 .flow .preview{flex:1 1 46%; position:relative}
@@ -261,8 +260,8 @@ body::before { content: ""; position: fixed; inset: 0; background: url("home/bg.
 .flow .preview .flow-nav .arrow img{width:128px; height:128px;}
 .flow .preview .flow-nav .arrow:focus-visible{outline:2px solid #fff; outline-offset:4px}
 .flow .frame{border-radius:6px}
-.flow .frame-inner{width:600px; height:600px;background:#000; border:1px solid #2a2a2a; }
-.flow .frame img{max-width:600px; max-height:600px; display:block; background:#fff; border-radius:2px}
+.flow .frame-inner{width:auto; max-height:600px;background:#000; border:1px solid #2a2a2a; }
+.flow .frame img{max-width:auto; max-height:600px; display:block; background:#fff; border-radius:2px}
 .flow .flow-line{max-width:var(--maxw); margin:48px auto; padding:0 28px; font-weight:800; font-size:38px; letter-spacing:.2px; text-align:right}
 .flow .flow-line .primary{color:var(--blue)}
 .flow .flow-line .stage-item{color:#dcdcdc}
@@ -271,6 +270,12 @@ body::before { content: ""; position: fixed; inset: 0; background: url("home/bg.
 .flow .down{display:flex; justify-content:center; align-items:center; margin-top:8px}
 .flow .down::after{content:""; width:12px; height:12px; border-right:3px solid var(--blue); border-bottom:3px solid var(--blue); transform:rotate(45deg)}
 @media (max-width:1200px){ .flow .stage{flex-direction:column} }
+
+/* Flow content: image/text row (7/3) */
+.flow .flow-row{display:grid; grid-template-columns:4.5fr 5.5fr; gap:24px; align-items:flex-start}
+.flow .flow-text p{font-size:20px; line-height:1.55; color:#e6e6e6; margin:16px 0}
+.flow .flow-text .emoji{font-size:26px}
+@media (max-width:1200px){ .flow .flow-row{grid-template-columns:1fr} }
 
       .plan h4{font-size:18px; font-weight:800; margin:6px 0 12px; text-align:center;}
       .price{font-size:20px; font-weight:700; margin-bottom:12px; text-align:center;}
