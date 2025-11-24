@@ -415,17 +415,22 @@ if (scrollHint) {
   window.addEventListener('resize', align);
 })();
 
-// Flow section: arrow-based image switching (flow1..flow4) + stage highlight
+// Flow section: arrow-based image switching (flow1..flow4) + stage highlight + auto-play
 (function(){
   const img = document.getElementById('flowImg');
   const prev = document.getElementById('flowPrev');
   const next = document.getElementById('flowNext');
   const flowLine = document.getElementById('flowLine');
   const stageItems = flowLine ? flowLine.querySelectorAll('.stage-item') : null;
+  const flowSection = document.getElementById('flow');
   if (!img) return;
   const slides = ['./home/flow1.gif', './home/flow2.gif', './home/flow3.gif', './home/flow4.gif'];
   let idx = slides.indexOf(img.getAttribute('src'));
   if (idx < 0) idx = 0;
+
+  let autoPlayTimer = null;
+  let isInView = false;
+  const AUTO_PLAY_DELAY = 5000; // 每张图片显示5秒后自动切换
 
   function updateStageHighlight(index){
     if (!stageItems) return;
@@ -438,11 +443,50 @@ if (scrollHint) {
     idx = (i + slides.length) % slides.length;
     img.src = slides[idx];
     updateStageHighlight(idx);
+    resetAutoPlay();
   }
+
   function onPrev(){ setImage(idx - 1); }
   function onNext(){ setImage(idx + 1); }
+
+  function startAutoPlay(){
+    if (autoPlayTimer) clearTimeout(autoPlayTimer);
+    if (!isInView) return;
+    autoPlayTimer = setTimeout(() => {
+      setImage(idx + 1);
+    }, AUTO_PLAY_DELAY);
+  }
+
+  function resetAutoPlay(){
+    if (autoPlayTimer) clearTimeout(autoPlayTimer);
+    if (isInView) startAutoPlay();
+  }
+
+  function stopAutoPlay(){
+    if (autoPlayTimer) {
+      clearTimeout(autoPlayTimer);
+      autoPlayTimer = null;
+    }
+  }
+
+  // 使用IntersectionObserver检测section是否在视口内
+  if (flowSection) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        isInView = entry.isIntersecting;
+        if (entry.isIntersecting) {
+          startAutoPlay();
+        } else {
+          stopAutoPlay();
+        }
+      });
+    }, { threshold: 0.3 });
+    observer.observe(flowSection);
+  }
+
   if (prev) prev.addEventListener('click', onPrev);
   if (next) next.addEventListener('click', onNext);
+  
   // initialize highlight based on initial image
   updateStageHighlight(idx);
 })();
