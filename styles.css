@@ -81,31 +81,160 @@ body {
   color: rgba(255, 255, 255, 0.5);
 }
 
-.controlsList {
+/* Landing Grid Construction */
+.landing-grid {
   position: absolute;
-  right: 16px;
-  bottom: 28px;
-  z-index: 3;
+  inset: 0;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  cursor: pointer;
 }
 
-.controlsList button {
-  border: none;
-  background: transparent;
-  cursor: pointer;
+.landing-item {
+  flex: 1;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  transition: flex 0.5s ease;
+}
+
+.landing-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.landing-item:hover {
+  flex: 1.5;
+  /* Expand on hover */
+}
+
+.landing-item:hover img {
+  transform: scale(1.1);
+}
+
+.landing-item .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  transition: background 0.3s;
+}
+
+.landing-item:hover .overlay {
+  background: rgba(0, 0, 0, 0);
+}
+
+.center-play-hint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 25;
+  pointer-events: none;
+  font-family: 'Oswald', sans-serif;
+  font-size: 24px;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 12px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(4px);
+}
+
+/* Video Wrapper - Hidden by default behind grid, or display:none */
+.video-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.video-wrapper.active {
+  opacity: 1;
+  z-index: 30;
+  pointer-events: auto;
+}
+
+/* Ensure video fills wrapper */
+.video-wrapper .video {
+  width: 100vw;
+  /* Full width */
+  height: 100vh;
+  object-fit: cover;
+  margin: 0;
+  border-radius: 0;
+}
+
+/* Banner Text adjustment for wrapper */
+.video-wrapper .text {
+  /* Keep original positioning */
+  z-index: 35;
+}
+
+/* Hide grid when inactive (optional, but opacity switch covers it) */
+.landing-grid.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
 }
 
 /* DreamBrand/Jewelry/AboutUs common title styles */
 .title {
-  padding-top: 80px;
+  padding-top: 40px;
 }
 
 .label {
   font-weight: bold;
-  font-size: 48px;
+  font-size: 40px;
   color: black;
   line-height: 48px;
   text-align: center;
   margin-bottom: 64px;
+}
+
+/* Black Theme Overrides for specific sections */
+.jewelry,
+.dreamBrand,
+.success-stories,
+.aboutUs {
+  background-color: #000;
+  color: #fff;
+  width: 100%;
+}
+
+.success-stories .panel {
+  box-shadow: none;
+  backdrop-filter: none;
+  padding-top: 20px;
+}
+
+.jewelry .title .label,
+.dreamBrand .title .label,
+.success-stories .label,
+.aboutUs .title .label {
+  color: #fff;
+}
+
+.jewelry .imageBox .txt h2,
+.dreamBrand .imageBox .txt h2 {
+  color: #fff;
+}
+
+.jewelry .imageBox .txt p,
+.dreamBrand .imageBox .txt p {
+  color: #ccc;
 }
 
 .text {
@@ -113,8 +242,14 @@ body {
   font-weight: 500;
   line-height: 32px;
   text-align: center;
-  color: rgba(0, 0, 0, 0.6);
+  color: rgba(255, 255, 255, 0.6);
+  /* Default text to light for black theme assumption, or override */
   margin-bottom: 40px;
+}
+
+/* Ensure original text color for non-black sections if any (none really) */
+#home .text {
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .container {
@@ -130,7 +265,8 @@ body {
   width: 1200px;
   margin: 10px auto;
   height: 2px;
-  background-color: #eaeaea;
+  background-color: #333;
+  /* Darker line */
 }
 
 /* DreamBrand cards mapping */
@@ -229,66 +365,243 @@ body {
 }
 
 /* Jewelry cards mapping */
-.jewelry .panel {
-  padding-top: 60px;
+.jewelry {
+  /* Ensure full width styling if needed, though .screen handles most */
+  width: 100%;
+}
+
+
+.jewelry .title .label {
+  color: #fff;
+  /* White title */
+}
+
+/* Container: 4 columns grid (3 for images, 1 for text) */
+.jewelry .container {
+  width: 1400px;
+  max-width: 98vw;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+/* Info card (text) spanning 2 rows */
+.jewelry .info-card {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  color: #fff;
+}
+
+.jewelry .info-card h2 {
+  font-family: 'Oswald', sans-serif;
+  /* Condensed font */
+  font-size: 48px;
+  line-height: 1.1;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 0;
+  letter-spacing: 1px;
 }
 
 .jewelry .imageBox {
-  width: 320px;
-}
-
-.jewelry .imageItem {
-  width: 320px;
+  width: 100%;
   height: 320px;
-  border-radius: 3px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0;
+  /* Sharp corners or slight radius? Image looks sharp/small radius */
 }
 
-.jewelry .imageItem .imageWrap {
-  transition: transform 0.5s;
+.jewelry .imageBox img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
 }
 
-.jewelry .imageItem:hover .imageWrap {
-  transform: scale3d(1.1, 1.1, 1);
+.jewelry .imageBox:hover img {
+  transform: scale(1.1);
 }
 
-.jewelry .imageBox .txt {
-  padding: 20px;
-  text-align: center;
-}
-
-.jewelry .imageBox .txt h2 {
-  font-size: 18px;
-  color: #222;
-  padding-bottom: 6px;
-}
-
-.jewelry .imageBox .txt p {
-  font-size: 14px;
-  color: #666;
-  line-height: 1.2;
-}
-
-.jewelry .imageBox .txt .btn {
-  color: #ffffff;
-  background-color: #303133;
-  border-color: #303133;
-  border-radius: 20px;
-  height: 40px;
-  width: 120px;
+/* Landing Gallery Styles */
+.landing-container {
+  width: 100%;
+  height: 100%;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  margin: 20px auto 0;
+  justify-content: center;
+  z-index: 10;
+  padding: 0 40px;
 }
 
-/* Jewelry container override: match original 4-column layout */
-.jewelry .container {
-  width: 1376px;
-  margin: 50 auto;
+.landing-title {
+  font-family: 'Oswald', sans-serif;
+  /* Use Oswald if available, matching other headers */
+  font-size: 64px;
+  font-weight: 700;
+  color: #fff;
+  text-align: center;
+  margin-bottom: 60px;
+  text-transform: none;
+  /* User image shows sentence case */
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.landing-gallery {
   display: flex;
-  gap: 32px;
+  gap: 20px;
+  width: 100%;
+  max-width: 1600px;
+  height: 360px;
+  /* Adjust based on image aspect ratio */
   justify-content: center;
-  align-items: stretch;
+}
+
+.landing-card {
+  flex: 1;
+  position: relative;
+  cursor: pointer;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease, flex 0.3s ease;
+  background: #000;
+}
+
+.landing-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+  opacity: 0.9;
+}
+
+.landing-card:hover {
+  flex: 1.2;
+  border-color: #fff;
+}
+
+.landing-card:hover img {
+  transform: scale(1.05);
+  opacity: 1;
+}
+
+.landing-card .play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.landing-card:hover .play-overlay {
+  opacity: 1;
+}
+
+/* Video Modal Styles */
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.video-modal.active {
+  display: flex;
+}
+
+.modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(5px);
+}
+
+.modal-content {
+  position: relative;
+  width: 80%;
+  max-width: 1200px;
+  aspect-ratio: 16/9;
+  background: #000;
+  border-radius: 12px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  z-index: 10000;
+}
+
+.video-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.video-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.close-modal {
+  position: absolute;
+  top: -50px;
+  right: 0;
+  background: transparent;
+  border: none;
+  color: #fff;
+  font-size: 40px;
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.close-modal:hover {
+  opacity: 1;
+}
+
+.jewelry .content-overlay {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 2;
+  color: #fff;
+  pointer-events: none;
+}
+
+.jewelry .content-overlay h3 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  font-family: 'Oswald', sans-serif;
+  /* Assuming a condensed font */
+  text-transform: uppercase;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.jewelry .content-overlay h3 .arrow {
+  font-size: 24px;
+  font-weight: 300;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.jewelry .content-overlay p {
+  margin: 8px 0 0 0;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 400;
 }
 
 /* DreamBrand container override: match original 3-card flex layout */
@@ -302,19 +615,33 @@ body {
 }
 
 /* About Us cards mapping */
+
+/* About Us container overrides to match original Flex layout */
+.aboutUs .container {
+  width: 1800px;
+  margin: 0 auto;
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  align-items: stretch;
+}
+
 .aboutUs .itemBox {
   position: relative;
-  width: 420px;
+  width: 340px;
+  flex-shrink: 0;
   height: 360px;
   padding: 0 24px;
   box-sizing: border-box;
-  background-color: #fff;
+  background-color: #111;
+  /* Dark background */
   border-radius: 4px;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   overflow: hidden;
+  border: 1px solid #333;
 }
 
 .aboutUs .itemBox .txt {
@@ -323,22 +650,22 @@ body {
 }
 
 .aboutUs .itemBox .txt h2 {
-  font-size: 24px;
-  color: #303133;
+  font-size: 20px;
+  color: #fff;
   padding-bottom: 6px;
   font-weight: bold;
 }
 
 .aboutUs .itemBox .txt .text {
   font-size: 18px;
-  color: #777;
+  color: #aaa;
   line-height: 1.5;
   margin-bottom: 18px;
 }
 
 .aboutUs .itemBox .txt .desc {
   font-size: 15px;
-  color: rgba(0, 0, 0, 0.6);
+  color: rgba(255, 255, 255, 0.6);
   line-height: 1.5;
   font-weight: normal;
   text-align: left;
@@ -358,16 +685,6 @@ body {
   margin: 30px auto 0;
 }
 
-/* About Us container overrides to match original Flex layout */
-.aboutUs .container {
-  width: 80%;
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  gap: 32px;
-  justify-content: center;
-  align-items: stretch;
-}
 
 /* Media CTA */
 .media-box {
@@ -429,38 +746,61 @@ body {
 .success-stories .label {
   font-weight: bold;
   font-size: 40px;
-  color: black;
-  line-height: 48px;
+  color: #fff;
   text-align: center;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.success-stories .title {
   margin-top: 40px;
 }
 
 .carousel {
   position: relative;
-  width: 860px;
+  width: 1150px;
+  /* Increased from 860px by ~33% */
   margin: 0 auto;
   padding: 56px 50px;
 }
 
 .slider {
-  background-color: white;
+  background-color: #111;
+  /* Dark card background */
   border-radius: 16px;
+  border: 1px solid #333;
 }
 
 .slider .title {
   font-weight: bold;
-  font-size: 18px;
+  font-size: 24px;
+  /* Increased from 18px */
   text-align: center;
-  padding-top: 24px;
+  padding-top: 40px;
+  /* Increased top padding for spacing */
+  padding-bottom: 20px;
+  /* Added bottom padding for spacing */
+  color: #fff;
 }
 
 .slider .content {
-  padding: 24px 50px 40px 50px;
+  padding: 24px 60px 60px 60px;
+  /* Increased padding */
   display: flex;
+  gap: 30px;
+  /* Explicit gap between image and text */
 }
 
 .slider .image {
-  width: 300px;
+  width: 400px;
+  /* Increased from 300px by 33% */
+  flex-shrink: 0;
+}
+
+.slider .image img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
 }
 
 .slider .info {
@@ -468,13 +808,16 @@ body {
 }
 
 .slider .info>div {
-  font-size: 14px;
-  color: #666;
+  font-size: 16px;
+  /* Increased form 14px */
+  color: #aaa;
 }
 
 .slider .info>div:nth-child(1) {
   font-weight: bold;
-  color: rgba(0, 0, 0, .9);
+  font-size: 18px;
+  /* Highlight text slightly bigger */
+  color: rgba(255, 255, 255, .9);
 }
 
 .slider .info>div:nth-child(2) {
@@ -486,16 +829,20 @@ body {
 }
 
 .slider .desc {
-  padding-top: 16px;
-  font-size: 14px;
-  color: #666;
+  padding-top: 24px;
+  /* More breathing room */
+  font-size: 16px;
+  /* Increased from 14px */
+  color: #aaa;
+  line-height: 1.6;
 }
 
 .slider .nickName {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: bold;
-  color: rgba(0, 0, 0, .9);
+  color: rgba(255, 255, 255, .9);
   text-align: right;
+  margin-top: 20px;
 }
 
 .preEl,
@@ -520,7 +867,8 @@ body {
 /* About Us section layout to mirror original */
 .aboutUs {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
+  /* Align content to top */
   flex-direction: column;
 }
 
@@ -532,11 +880,6 @@ body {
   gap: 52px;
   justify-content: center;
   align-items: stretch;
-}
-
-/* Tighten spacing under About Us title */
-.aboutUs .panel {
-  padding-top: 24px;
 }
 
 .aboutUs .label {
@@ -557,7 +900,7 @@ body {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding-top: 24px;
+  padding-top: 80px;
 }
 
 .footer .content .middle,
@@ -766,11 +1109,11 @@ body::before {
 /* White rounded panel to float above background */
 .panel {
   display: inline-block;
-  width: 1500px;
+  width: 20Success Stories00px;
   height: auto;
   margin: 0 auto;
   padding: 20px 28px 44px;
-  background: rgba(255, 255, 255, 0.97);
+  background: #000;
   border-radius: 24px;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
   backdrop-filter: saturate(110%) blur(2px);
@@ -1050,6 +1393,7 @@ body::before {
 }
 
 .ring-category .tile {
+  font-size: 40px;
   position: relative;
   width: 100%;
   aspect-ratio: 1/1;
@@ -1186,7 +1530,7 @@ body::before {
   }
 
   .ring-category .title {
-    font-size: 48px
+    font-size: 40px
   }
 }
 
@@ -1231,7 +1575,7 @@ body::before {
 }
 
 .flow .stage h1 {
-  font-size: 36px;
+  font-size: 40px;
   line-height: 1.15;
   margin: 0 0 16px;
   font-weight: 900
@@ -1389,4 +1733,113 @@ body::before {
   font-weight: 700;
   margin-bottom: 12px;
   text-align: center;
+}
+
+/* Category Display Section */
+.category-display {
+  background-color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.cat-wrapper {
+  width: 90%;
+  max-width: 1400px;
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  justify-content: center;
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.cat-item {
+  position: relative;
+  display: block;
+  width: 320px;
+  height: 320px;
+  overflow: hidden;
+  /* border-radius: 4px; */
+  text-decoration: none;
+}
+
+.cat-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.cat-item:hover img {
+  transform: scale(1.1);
+}
+
+.cat-overlay {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  color: #fff;
+  z-index: 2;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.cat-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.2;
+  font-family: 'Oswald', sans-serif;
+  text-transform: capitalize;
+}
+
+.cat-sub {
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 4px;
+  opacity: 0.9;
+}
+
+.cat-text-block {
+  width: 300px;
+  flex-shrink: 0;
+  padding-left: 20px;
+}
+
+.cat-text-block h2 {
+  font-size: 48px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+  font-family: 'Oswald', sans-serif;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1200px) {
+  .cat-wrapper {
+    flex-direction: column;
+  }
+
+  .cat-text-block {
+    width: 100%;
+    text-align: center;
+    padding-left: 0;
+    margin-top: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .cat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .cat-item {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+  }
 }

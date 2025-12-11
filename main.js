@@ -18,10 +18,12 @@ const dreamBrandList = [
 ];
 
 const jewelryList = [
-  { link: "./home/jewelry-1@2x.png", text: "Grace Your Wrists with Allure", title: "Bracelets" },
-  { link: "./home/jewelry-2@2x.jpg", text: "Embellish Your Fingers with Style", title: "Rings" },
-  { link: "./home/jewelry-3@2x.png", text: "Frame Your Face with Beauty", title: "Earrings" },
-  { link: "./home/jewelry-4@2x.jpg", text: "Adorn Your Neckline with Elegance", title: "Necklaces -" },
+  { link: "./home/image404.jpg", text: "Grace Your Wrists with Allure", title: "Bracelets", url: "https://ai.dreambrand.studio/23" },
+  { link: "./home/image405.jpg", text: "", title: "Necklaces", url: "https://ai.dreambrand.studio/24" },
+  { link: "./home/image406.jpg", text: "", title: "Cap", url: "https://ai.dreambrand.studio/61" },
+  { link: "./home/image407.jpg", text: "", title: "Rings", url: "https://ai.dreambrand.studio/22" },
+  { link: "./home/image408.jpg", text: "", title: "Bags", url: "https://ai.dreambrand.studio/86" },
+  { link: "./home/image409.jpg", text: "", title: "Glasses", url: "https://ai.dreambrand.studio/74" },
 ];
 
 // Render DreamBrand (map to original structure/classes)
@@ -42,47 +44,75 @@ dreamBrandList.forEach((item) => {
   dreamBrandRoot.appendChild(box);
 });
 
-// Render Jewelry (map to original structure/classes)
+// Render Jewelry (Updated grid layout)
 const jewelryRoot = document.getElementById("jewelryCards");
 jewelryList.forEach((item) => {
-  const box = document.createElement("div");
+  // Use specific links if we have them, otherwise default to #
+  const linkUrl = item.url || "#";
+
+  const box = document.createElement("a");
+  box.href = linkUrl;
   box.className = "imageBox";
+  box.style.textDecoration = 'none'; // Ensure no underline for the whole card
+
   box.innerHTML = `
-    <div class="imageItem">
-      <img class="imageWrap" src="${item.link}" alt="${item.title}" />
-    </div>
-    <div class="txt">
-      <h2>${item.title}</h2>
-      <p>${item.text}</p>
-      <div class="btn">Discover</div>
+    <img src="${item.link}" alt="${item.title}" />
+    <div class="content-overlay">
+      <h3>${item.title} <span class="arrow">»</span></h3>
+      ${item.text ? `<p>${item.text}</p>` : ''}
     </div>
   `;
   jewelryRoot.appendChild(box);
 });
 
-// Top Banner video interactions: sound toggle and text fade when ready
-const bannerVideo = document.getElementById('bannerVideo');
-const bannerText = document.getElementById('bannerText');
-const soundBtn = document.getElementById('soundBtn');
-const soundIcon = document.getElementById('soundIcon');
+// Append the "Dive into..." text card separately or as part of the grid logic
+const infoCard = document.createElement("div");
+infoCard.className = "info-card";
+infoCard.innerHTML = `
+  <h2>Dive into <br>fresh <br>merch <br>creative, <br>novel <br>experiences <br>await.</h2>
+`;
+jewelryRoot.appendChild(infoCard);
 
-if (bannerVideo) {
-  const readyCheck = setInterval(() => {
-    if (bannerVideo.readyState === 4) {
-      clearInterval(readyCheck);
-      setTimeout(() => {
-        if (bannerText) bannerText.style.opacity = '0';
-      }, 6000);
+
+// Landing Gallery Video Modal Logic
+const videoModal = document.getElementById('videoModal');
+const popupVideo = document.getElementById('popupVideo');
+const closeModalBtn = document.querySelector('.close-modal');
+const modalBackdrop = document.querySelector('.modal-backdrop');
+const landingCards = document.querySelectorAll('.landing-card');
+
+if (videoModal && popupVideo) {
+  function openModal(videoSrc) {
+    popupVideo.src = videoSrc;
+    videoModal.classList.add('active');
+    popupVideo.play();
+  }
+
+  function closeModal() {
+    popupVideo.pause();
+    popupVideo.currentTime = 0;
+    videoModal.classList.remove('active');
+    popupVideo.src = ""; // Clear source to stop buffering
+  }
+
+  landingCards.forEach(card => {
+    card.addEventListener('click', () => {
+      const src = card.dataset.video;
+      if (src) openModal(src);
+    });
+  });
+
+  if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
+  if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
+
+  // Close on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && videoModal.classList.contains('active')) {
+      closeModal();
     }
-  }, 1000);
-}
-
-if (soundBtn && bannerVideo && soundIcon) {
-  soundBtn.addEventListener('click', () => {
-    bannerVideo.muted = !bannerVideo.muted;
-    soundIcon.src = bannerVideo.muted ? './home/sound-disabled.svg' : './home/sound-opened.svg';
   });
 }
+
 
 // Success Stories data (from constants)
 const successStoriesList = [
@@ -103,7 +133,7 @@ successStoriesList.forEach((s, idx) => {
     <div class="title">${s.title}</div>
     <div class="content">
       <div class="image">
-        <img src="${s.image.link}" alt="${s.title}" width="300" height="300" />
+        <img src="${s.image.link}" alt="${s.title}" />
       </div>
       <div style="padding-left:20px; flex:1; display:flex; flex-direction:column; justify-content:space-between;">
         <div>
@@ -144,7 +174,7 @@ aboutUsList.forEach((a) => {
       <div class="desc">${a.desc}</div>
     </div>
   `;
-aboutRoot.appendChild(item);
+  aboutRoot.appendChild(item);
 });
 
 // Scroll Down Hint visibility logic
@@ -186,7 +216,7 @@ if (scrollHint) {
 }
 
 // Ring Category: lazy init + every-enter reveal with 5s delay
-(function(){
+(function () {
   const ringSection = document.getElementById('ringCategory');
   const ringGrid = document.getElementById('ringGrid');
   const productImg = document.getElementById('ringProductImg');
@@ -198,7 +228,7 @@ if (scrollHint) {
   let placeholdersBuilt = false;
   let revealTimer = null;
   let inView = false;
-  const CATEGORIES = ['ring','necklace','glasses','bag'];
+  const CATEGORIES = ['ring', 'necklace', 'glasses', 'bag'];
   let currentCategory = 'ring';
   const PRODUCT_MAP = {
     ring: './home/product-1.jpg',
@@ -207,7 +237,7 @@ if (scrollHint) {
     bag: './home/product-3.jpg',
   };
 
-  async function buildPlaceholders(){
+  async function buildPlaceholders() {
     try {
       ringGrid.setAttribute('aria-busy', 'true');
       const res = await fetch('./home/ring/images.json');
@@ -232,7 +262,7 @@ if (scrollHint) {
   }
 
   // 通过目录中的 images.json 清单读取图片文件名（不再解析目录 HTML）
-  async function loadImageNames(cat){
+  async function loadImageNames(cat) {
     const base = `./home/${cat}/`;
     const manifestUrl = base + 'images.json';
     const IMG_EXT = /\.(png|jpe?g|webp|gif|svg)$/i;
@@ -263,7 +293,7 @@ if (scrollHint) {
   }
 
   // Build placeholders for a given category
-  async function buildPlaceholdersForCategory(cat){
+  async function buildPlaceholdersForCategory(cat) {
     try {
       ringGrid.setAttribute('aria-busy', 'true');
       ringGrid.innerHTML = '';
@@ -289,7 +319,7 @@ if (scrollHint) {
     }
   }
 
-  function ensureImagesLoaded(){
+  function ensureImagesLoaded() {
     const images = ringGrid.querySelectorAll('img');
     images.forEach((img) => {
       if (!img.src) {
@@ -303,7 +333,7 @@ if (scrollHint) {
     ringGrid.setAttribute('aria-busy', 'false');
   }
 
-  function setRevealState(show){
+  function setRevealState(show) {
     const tiles = ringGrid.querySelectorAll('.tile');
     if (!tiles.length) return;
     if (!show) {
@@ -318,7 +348,7 @@ if (scrollHint) {
 
   // 连续随机“慢慢放大并浮到最上层”的循环动画（一次一张）
   let pulseController = null;
-  function startPulseCycle(controller){
+  function startPulseCycle(controller) {
     const run = () => {
       if (!controller || controller.aborted) return;
       const tiles = ringGrid.querySelectorAll('.tile');
@@ -366,7 +396,7 @@ if (scrollHint) {
   observer.observe(ringSection);
 
   // Switch category via arrows
-  async function switchCategory(cat){
+  async function switchCategory(cat) {
     if (cat === currentCategory) return;
     currentCategory = cat;
     if (revealTimer) { clearTimeout(revealTimer); revealTimer = null; }
@@ -386,12 +416,12 @@ if (scrollHint) {
     }
   }
 
-  function onPrev(){
+  function onPrev() {
     const idx = CATEGORIES.indexOf(currentCategory);
     const nextIdx = (idx - 1 + CATEGORIES.length) % CATEGORIES.length;
     switchCategory(CATEGORIES[nextIdx]);
   }
-  function onNext(){
+  function onNext() {
     const idx = CATEGORIES.indexOf(currentCategory);
     const nextIdx = (idx + 1) % CATEGORIES.length;
     switchCategory(CATEGORIES[nextIdx]);
@@ -401,22 +431,22 @@ if (scrollHint) {
 })();
 
 // Ring Category: align left gallery height with right product card
-(function(){
+(function () {
   const productImg = document.getElementById('ringProductImg');
   const gallery = document.querySelector('.ring-category .gallery');
-  function align(){
+  function align() {
     const productCard = document.querySelector('.ring-category .product-card');
     if (!gallery || !productCard) return;
     const h = productCard.clientHeight;
     gallery.style.height = h + 'px';
   }
-  if (productImg && productImg.complete){ align(); }
+  if (productImg && productImg.complete) { align(); }
   if (productImg) productImg.addEventListener('load', align);
   window.addEventListener('resize', align);
 })();
 
 // Flow section: arrow-based image switching (flow1..flow4) + stage highlight + auto-play
-(function(){
+(function () {
   const img = document.getElementById('flowImg');
   const prev = document.getElementById('flowPrev');
   const next = document.getElementById('flowNext');
@@ -432,24 +462,24 @@ if (scrollHint) {
   let isInView = false;
   const AUTO_PLAY_DELAY = 5000; // 每张图片显示5秒后自动切换
 
-  function updateStageHighlight(index){
+  function updateStageHighlight(index) {
     if (!stageItems) return;
     stageItems.forEach((el, i) => {
       el.classList.toggle('primary', i === index);
     });
   }
 
-  function setImage(i){
+  function setImage(i) {
     idx = (i + slides.length) % slides.length;
     img.src = slides[idx];
     updateStageHighlight(idx);
     resetAutoPlay();
   }
 
-  function onPrev(){ setImage(idx - 1); }
-  function onNext(){ setImage(idx + 1); }
+  function onPrev() { setImage(idx - 1); }
+  function onNext() { setImage(idx + 1); }
 
-  function startAutoPlay(){
+  function startAutoPlay() {
     if (autoPlayTimer) clearTimeout(autoPlayTimer);
     if (!isInView) return;
     autoPlayTimer = setTimeout(() => {
@@ -457,12 +487,12 @@ if (scrollHint) {
     }, AUTO_PLAY_DELAY);
   }
 
-  function resetAutoPlay(){
+  function resetAutoPlay() {
     if (autoPlayTimer) clearTimeout(autoPlayTimer);
     if (isInView) startAutoPlay();
   }
 
-  function stopAutoPlay(){
+  function stopAutoPlay() {
     if (autoPlayTimer) {
       clearTimeout(autoPlayTimer);
       autoPlayTimer = null;
@@ -486,7 +516,7 @@ if (scrollHint) {
 
   if (prev) prev.addEventListener('click', onPrev);
   if (next) next.addEventListener('click', onNext);
-  
+
   // initialize highlight based on initial image
   updateStageHighlight(idx);
 })();

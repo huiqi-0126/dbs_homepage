@@ -1,210 +1,253 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="./home/favicon.ico" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="we set out to bridge the gap between influencers and their dreams of owning a successful jewelry brand." />
-    <title>Dreambrand AI:Free AI design template for fasion | Dreambrand AI</title>
-    
-    <!-- Swiper CSS (match original component dependency) -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <header class="site-nav">
-      <div class="brand">
-        <div class="logo"><a href="https://dreambrand.studio" style="color:inherit; text-decoration:none;">DREAMBRAND</a></div>
-        <div class="sub">Launch better and faster, delivering visuals that sell.</div>
+
+<head>
+  <meta charset="utf-8" />
+  <link rel="icon" type="image/svg+xml" href="./home/favicon.ico" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="we set out to bridge the gap between influencers and their dreams of owning a successful jewelry brand." />
+  <title>Dreambrand AI:Free AI design template for fasion | Dreambrand AI</title>
+
+  <!-- Swiper CSS (match original component dependency) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <header class="site-nav">
+    <div class="brand">
+      <div class="logo"><a href="https://dreambrand.studio" style="color:inherit; text-decoration:none;">DREAMBRAND</a>
       </div>
-      <nav class="menu">
-        <a href="https://ai.dreambrand.studio/tools/inspiration">Create</a>
-        <a href="https://ai.dreambrand.studio/space/avator">Gallery</a>
-        <a href="https://ai.dreambrand.studio/">Explore</a>
-        <a href="https://ai.dreambrand.studio/signin">Log in</a>
-      </nav>
-    </header>
+      <div class="sub">Launch better and faster, delivering visuals that sell.</div>
+    </div>
+    <nav class="menu">
+      <a href="https://ai.dreambrand.studio/">Explore</a>
+      <a href="https://ai.dreambrand.studio/payment">Pricing</a>
+      <a href="https://ai.dreambrand.studio/space/avator">Blog</a>
+    </nav>
+  </header>
 
-    <main class="wrap snap-container">
-      <!-- Banner (Top Video) -->
-      <section class="box screen" id="home">
-        <h3 class="text" id="bannerText">Empowering a Million Influences to Realize Their Jewelry Brand Dreams</h3>
-
-        <video id="bannerVideo" class="video" preload="auto" loop autoplay muted poster="./home/bg_home_desc@2x.webp">
-          <source src="./home/banner.mp4" type="video/mp4" />
-        </video>
-      </section>
-
-      <!-- Owning Your Dream Brand -->
-      <section class="dreamBrand screen" id="dreamBrand">
-        <div class="panel">
-          <div class="title">
-            <div class="label">Owning Your Dream Brand</div>
+  <main class="wrap snap-container">
+    <!-- Banner (Top Video) -->
+    <section class="box screen" id="home">
+      <div class="landing-container">
+        <h1 class="landing-title">Connecting your brand to a billion users</h1>
+        <div class="landing-gallery">
+          <div class="landing-card" data-video="./home/banner.mp4">
+            <img src="./home/home-1.jpg" alt="Showcase">
+            <div class="play-overlay"><img src="./home/arrow-right.png"
+                style="width:40px;height:40px;filter:invert(1);"></div>
           </div>
-          <div class="container" id="dreamBrandCards"></div>
+          <div class="landing-card" data-video="./home/banner.mp4">
+            <img src="./home/home-2.jpg" alt="Showcase">
+            <div class="play-overlay"><img src="./home/arrow-right.png"
+                style="width:40px;height:40px;filter:invert(1);"></div>
+          </div>
+          <div class="landing-card" data-video="./home/banner.mp4">
+            <img src="./home/home-3.jpg" alt="Showcase">
+            <div class="play-overlay"><img src="./home/arrow-right.png"
+                style="width:40px;height:40px;filter:invert(1);"></div>
+          </div>
+          <div class="landing-card" data-video="./home/banner.mp4">
+            <img src="./home/home-4.jpg" alt="Showcase">
+            <div class="play-overlay"><img src="./home/arrow-right.png"
+                style="width:40px;height:40px;filter:invert(1);"></div>
+          </div>
         </div>
-      </section>
+      </div>
 
-      <!-- The Jewelry We Offer -->
-      <section class="jewelry screen" id="jewelry">
-        <div class="hero">
+      <!-- Video Modal -->
+      <div id="videoModal" class="video-modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+          <button class="close-modal" aria-label="Close video">×</button>
+          <div class="video-container">
+            <video id="popupVideo" controls>
+              <source src="" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- The Jewelry We Offer -->
+    <section class="jewelry screen" id="jewelry">
+      <div class="hero">
         <div class="panel">
           <div class="title">
             <div class="label">The Jewelry We Offer</div>
           </div>
           <div class="container" id="jewelryCards"></div>
         </div>
-        </div>
+      </div>
+    </section>
+
+    <!-- Ring Category (integrated from categoryRing.html) -->
+    <section class="ring-category screen" id="ringCategory">
+      <section class="hero">
+        <div class="title">Templates built for ready-to-sell visuals</div>
+        <div class="subtitle">Create market-ready product images and mock-ups in seconds. Each AI-trained template is
+          optimized for scenario, scene, and model — delivering visuals that truly sell.</div>
       </section>
 
-      <!-- Ring Category (integrated from categoryRing.html) -->
-      <section class="ring-category screen" id="ringCategory">
-        <section class="hero">
-          <div class="title">Templates built for ready-to-sell visuals</div>
-          <div class="subtitle">Create market-ready product images and mock-ups in seconds. Each AI-trained template is optimized for scenario, scene, and model — delivering visuals that truly sell.</div>
-        </section>
-
-        <section class="stage">
-          <!-- Category nav arrows -->
-          <div class="category-nav" aria-hidden="false">
-            <button class="arrow left" id="catPrev" aria-label="Previous category">
-            </button>
-            <button class="arrow right" id="catNext" aria-label="Next category">
-              <img src="./home/arrow-right.png" alt="" />
-            </button>
-          </div>
-          <!-- Left: grid gallery -->
-          <div class="gallery">
-            <div id="ringGrid" class="grid" aria-busy="true" aria-live="polite"></div>
-          </div>
-          <!-- Right: product image -->
-          <div class="product">
-            <div class="product-card">
-              <img src="./home/product-1.jpg" alt="product" id="ringProductImg" />
-            </div>
-          </div>
-        </section>
-
-        <div class="chips">
-          <a class="chip" href="./cap.html?cat=ring">Ring</a>
-          <a class="chip" href="./cap.html?cat=necklace">Necklace</a>
-          <a class="chip" href="./cap.html?cat=glasses">Glasses</a>
-          <a class="chip" href="./cap.html?cat=bag">Bag</a>
-          <div class="chip">Candle</div>
-          <div class="chip">Cushion</div>
-          <div class="chip">Artwork</div>
-          <div class="chip">Tableware</div>
+      <section class="stage">
+        <!-- Category nav arrows -->
+        <div class="category-nav" aria-hidden="false">
+          <button class="arrow left" id="catPrev" aria-label="Previous category">
+          </button>
+          <button class="arrow right" id="catNext" aria-label="Next category">
+            <img src="./home/arrow-right.png" alt="" />
+          </button>
         </div>
-      </section>      
-
-      <!-- Flow (from flow.html) -->
-      <section class="flow screen" id="flow">
-        <section class="stage">
-          <div class="copy">
-            <h1>A unified AI generation pipeline —modular, seamless, and creator-driven.</h1>
-          </div>
-          <div class="flow-row">
-            <div class="flow-text">
-              <p>Every stage — from visual generation to mock-ups, try-ons,<br>and videos — is intelligently connected yet fully flexible. You<br>control how each output flows into the next, achieving both<br>consistency and creative freedom.</p>
-              <p><span class="emoji">👍</span> Work faster and smarter — one platform for every step<br>of your content creation flow.</p>
-            </div>
-            <div class="preview">
-              <div class="frame">
-                <div class="frame-inner">
-                  <img src="./home/flow1.gif" alt="Flow" id="flowImg" />
-                </div>
-              </div>
-              <!-- Flow arrows -->
-              <div class="flow-nav" aria-hidden="false">
-                <button class="arrow left" id="flowPrev" aria-label="Previous flow">
-                </button>
-                <button class="arrow right" id="flowNext" aria-label="Next flow">
-                  <img src="./home/arrow-right.png" alt="" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </section>
-        <div class="flow-line" id="flowLine"><span class="stage-item">Inspiration</span> - <span class="stage-item">Product Market</span> - <span class="stage-item">Go Social</span> - <span class="stage-item">Pre - Sale</span></div>
-      </section>
-
-      <!-- Success Stories (use original styles and Swiper structure) -->
-      <section class="success-stories screen" id="successStories">
-        <div class="panel">
-          <div class="label">Success Stories</div>
-          <div class="carousel">
-            <div id="successSwiper" class="swiper">
-              <div id="successSwiperWrapper" class="swiper-wrapper"></div>
-            </div>
-            <div class="swiper-button-prev preEl"></div>
-            <div class="swiper-button-next nextEl"></div>
+        <!-- Left: grid gallery -->
+        <div class="gallery">
+          <div id="ringGrid" class="grid" aria-busy="true" aria-live="polite"></div>
+        </div>
+        <!-- Right: product image -->
+        <div class="product">
+          <div class="product-card">
+            <img src="./home/product-1.jpg" alt="product" id="ringProductImg" />
           </div>
         </div>
       </section>
 
-      <!-- About Us -->
-      <section class="aboutUs screen" id="aboutUs">
-        <div class="panel">
-          <div class="title">
-            <div class="label">About Us</div>
-          </div>
-          <div class="container" id="aboutUsCards"></div>
-          <div class="line"></div>
-          <div class="footer">
-            <div class="content">
-              <div class="left">
-                <div class="logo"></div>
-                <div class="pay">
-                  <img class="mediaImg" src="/home/pay-3.jpg" width="50" height="40" alt=""/>
-                  <img class="mediaImg" src="/home/pay-5.jpg" width="50" height="40" alt=""/>
-                  <img class="mediaImg" src="/home/pay-6.jpg" width="50" height="40" alt=""/>
-                  <img class="mediaImg" src="/home/pay-7.jpg" width="50" height="40" alt=""/>
-                  <img class="mediaImg" src="/home/pay-8.jpg" width="50" height="40" alt=""/>
-                  <img class="mediaImg" src="/home/pay-9.jpg" width="50" height="40" alt=""/>
-                  <img class="mediaImg" src="/home/pay-10.jpg" width="50" height="40" alt=""/>
-                  <img class="mediaImg" src="/home/pay-11.jpg" width="50" height="40" alt=""/>
-                </div>
-                <ol class="contact">
-                  <li>support@dreambrand.studio</li>
-                </ol>
-              </div>
-              <div class="middle">
-              </div>
-              <div class="right">
-                <div class="about">Contact us</div>
-                <ul class="about">
-                  <li><a href="https://ai.dreambrand.studio/terms" target="_blank">TERMS OF SERVICE</a></li>
-                  <li><a href="https://ai.dreambrand.studio/privacy" target="_blank">Privacy Policy</a></li>
-                  <li><a href="https://ai.dreambrand.studio/dmca" target="_blank">DMCA Policy</a></li>
-                  <li><a href="https://ai.dreambrand.studio/subscription" target="_blank">Subscription Terms</a></li>
-                  <li><a href="https://ai.dreambrand.studio/return" target="_blank">Return Policy</a></li>
-                  <li><a href="https://ai.dreambrand.studio/contact" target="_blank">Contact Us</a></li>
-                </ul>
-                
-              </div>
+      <div class="chips">
+        <a class="chip" href="./cap.html?cat=ring">Ring</a>
+        <a class="chip" href="./cap.html?cat=necklace">Necklace</a>
+        <a class="chip" href="./cap.html?cat=glasses">Glasses</a>
+        <a class="chip" href="./cap.html?cat=bag">Bag</a>
+        <div class="chip">Candle</div>
+        <div class="chip">Cushion</div>
+        <div class="chip">Artwork</div>
+        <div class="chip">Tableware</div>
+      </div>
+    </section>
 
+    <!-- Flow (from flow.html) -->
+    <section class="flow screen" id="flow">
+      <section class="stage">
+        <div class="copy">
+          <h1>A unified AI generation pipeline —modular, seamless, and creator-driven.</h1>
+        </div>
+        <div class="flow-row">
+          <div class="flow-text">
+            <p>Every stage — from visual generation to mock-ups, try-ons,<br>and videos — is intelligently connected yet
+              fully flexible. You<br>control how each output flows into the next, achieving both<br>consistency and
+              creative freedom.</p>
+            <p><span class="emoji">👍</span> Work faster and smarter — one platform for every step<br>of your content
+              creation flow.</p>
+          </div>
+          <div class="preview">
+            <div class="frame">
+              <div class="frame-inner">
+                <img src="./home/flow1.gif" alt="Flow" id="flowImg" />
+              </div>
+            </div>
+            <!-- Flow arrows -->
+            <div class="flow-nav" aria-hidden="false">
+              <button class="arrow left" id="flowPrev" aria-label="Previous flow">
+              </button>
+              <button class="arrow right" id="flowNext" aria-label="Next flow">
+                <img src="./home/arrow-right.png" alt="" />
+              </button>
             </div>
           </div>
         </div>
       </section>
-      
+      <div class="flow-line" id="flowLine"><span class="stage-item">Inspiration</span> - <span
+          class="stage-item">Product Market</span> - <span class="stage-item">Go Social</span> - <span
+          class="stage-item">Pre - Sale</span></div>
+    </section>
+    <!-- Owning Your Dream Brand -->
+    <section class="dreamBrand screen" id="dreamBrand">
+      <div class="panel">
+        <div class="title">
+          <div class="label">Owning Your Dream Brand</div>
+        </div>
+        <div class="container" id="dreamBrandCards"></div>
+      </div>
+    </section>
 
-    </main>
 
-    <!-- Scroll down hint (shows on non-bottom screens) -->
-    <button id="scrollHint" class="scroll-hint" aria-label="Scroll down">
-      <img src="./home/arrow.png" alt="" />
-    </button>
+    <!-- Success Stories (use original styles and Swiper structure) -->
+    <section class="success-stories screen" id="successStories">
+      <div class="panel">
+        <div class="label">Success Stories</div>
+        <div class="carousel">
+          <div id="successSwiper" class="swiper">
+            <div id="successSwiperWrapper" class="swiper-wrapper"></div>
+          </div>
+          <div class="swiper-button-prev preEl"></div>
+          <div class="swiper-button-next nextEl"></div>
+        </div>
+      </div>
+    </section>
 
-    <!-- Fixed action buttons: Register & Explore -->
-    <div class="fixed-cta" aria-label="quick actions">
-      <a class="cta register" href="https://ai.dreambrand.studio/signup" target="_blank" rel="noopener noreferrer"><img src="home/register.png" alt="Register Icon" style="width: 24px; height: 24px; margin-right: 8px;">Register</a>
-      <a class="cta explore" href="https://ai.dreambrand.studio/" target="_blank" rel="noopener noreferrer"><img src="home/explore.png" alt="Explore Icon" style="width: 24px; height: 24px; margin-right: 8px;">Explore</a>
-    </div>
+    <!-- About Us -->
+    <section class="aboutUs screen" id="aboutUs">
+      <div class="panel">
+        <div class="title">
+          <div class="label">About Us</div>
+        </div>
+        <div class="container" id="aboutUsCards"></div>
+        <div class="footer">
+          <div class="content">
+            <div class="left">
+              <div class="logo"></div>
+              <div class="pay">
+                <img class="mediaImg" src="/home/pay-3.jpg" width="50" height="40" alt="" />
+                <img class="mediaImg" src="/home/pay-5.jpg" width="50" height="40" alt="" />
+                <img class="mediaImg" src="/home/pay-6.jpg" width="50" height="40" alt="" />
+                <img class="mediaImg" src="/home/pay-7.jpg" width="50" height="40" alt="" />
+                <img class="mediaImg" src="/home/pay-8.jpg" width="50" height="40" alt="" />
+                <img class="mediaImg" src="/home/pay-9.jpg" width="50" height="40" alt="" />
+                <img class="mediaImg" src="/home/pay-10.jpg" width="50" height="40" alt="" />
+                <img class="mediaImg" src="/home/pay-11.jpg" width="50" height="40" alt="" />
+              </div>
+              <ol class="contact">
+                <li>support@dreambrand.studio</li>
+              </ol>
+            </div>
+            <div class="middle">
+            </div>
+            <div class="right">
+              <div class="about">Contact us</div>
+              <ul class="about">
+                <li><a href="https://ai.dreambrand.studio/terms" target="_blank">TERMS OF SERVICE</a></li>
+                <li><a href="https://ai.dreambrand.studio/privacy" target="_blank">Privacy Policy</a></li>
+                <li><a href="https://ai.dreambrand.studio/dmca" target="_blank">DMCA Policy</a></li>
+                <li><a href="https://ai.dreambrand.studio/subscription" target="_blank">Subscription Terms</a></li>
+                <li><a href="https://ai.dreambrand.studio/return" target="_blank">Return Policy</a></li>
+                <li><a href="https://ai.dreambrand.studio/contact" target="_blank">Contact Us</a></li>
+              </ul>
+
+            </div>
+
+          </div>
+        </div>
+    </section>
 
 
-    <!-- Swiper JS -->
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="./main.js"></script>
-  </body>
+  </main>
+
+  <!-- Scroll down hint (shows on non-bottom screens) -->
+  <button id="scrollHint" class="scroll-hint" aria-label="Scroll down">
+    <img src="./home/arrow.png" alt="" />
+  </button>
+
+  <!-- Fixed action buttons: Register & Explore -->
+  <div class="fixed-cta" aria-label="quick actions">
+    <a class="cta register" href="https://ai.dreambrand.studio/signup" target="_blank" rel="noopener noreferrer"><img
+        src="home/register.png" alt="Register Icon" style="width: 24px; height: 24px; margin-right: 8px;">Register</a>
+    <a class="cta explore" href="https://ai.dreambrand.studio/" target="_blank" rel="noopener noreferrer"><img
+        src="home/explore.png" alt="Explore Icon" style="width: 24px; height: 24px; margin-right: 8px;">Explore</a>
+  </div>
+
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="./main.js"></script>
+</body>
+
 </html>
