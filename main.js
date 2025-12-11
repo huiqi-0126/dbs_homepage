@@ -18,12 +18,12 @@ const dreamBrandList = [
 ];
 
 const jewelryList = [
-  { link: "./home/image404.jpg", text: "Grace Your Wrists with Allure", title: "Bracelets", url: "https://ai.dreambrand.studio/23" },
-  { link: "./home/image405.jpg", text: "", title: "Necklaces", url: "https://ai.dreambrand.studio/24" },
-  { link: "./home/image406.jpg", text: "", title: "Cap", url: "https://ai.dreambrand.studio/61" },
-  { link: "./home/image407.jpg", text: "", title: "Rings", url: "https://ai.dreambrand.studio/22" },
-  { link: "./home/image408.jpg", text: "", title: "Bags", url: "https://ai.dreambrand.studio/86" },
-  { link: "./home/image409.jpg", text: "", title: "Glasses", url: "https://ai.dreambrand.studio/74" },
+  { link: "./home/image404.jpg", text: "Grace Your Wrists with Allure", title: "Bracelets", url: "https://ai.dreambrand.studio?category_id=23" },
+  { link: "./home/image405.jpg", text: "", title: "Rings", url: "https://ai.dreambrand.studio?category_id=22" },
+  { link: "./home/image406.jpg", text: "", title: "Necklaces", url: "https://ai.dreambrand.studio?category_id=24" },
+  { link: "./home/image407.jpg", text: "", title: "Cap", url: "https://ai.dreambrand.studio?category_id=61" },
+  { link: "./home/image408.jpg", text: "", title: "Glasses", url: "https://ai.dreambrand.studio?category_id=74" },
+  { link: "./home/image409.jpg", text: "", title: "Bags", url: "https://ai.dreambrand.studio?category_id=86" },
 ];
 
 // Render DreamBrand (map to original structure/classes)
