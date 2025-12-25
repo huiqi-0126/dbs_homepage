@@ -2,18 +2,18 @@
 const dreamBrandList = [
   {
     link: "./home/brand-1@2x.jpg",
-    title: "AI - Driven Design",
-    text: "Our advanced AI system swiftly transforms your ideas into distinctive jewelry designs by seamlessly blending current trends, your unique style, and your audience's preferences. Through an intuitive interface, you can effortlessly input your concepts and collaborate with us to bring your vision to life with remarkable speed. Streamlined, efficient, and precisely tailored to your creative vision!",
+    title: "AI-Driven Creativity",
+    text: "Turn Vision into Icons.Our advanced AI system transforms your ideas into distinctive, trend-setting designs by blending your unique style with real-time market data. From initial sketch to high-end product visuals, we provide a seamless bridge between your imagination and a market-ready brand.",
   },
   {
     link: "./home/brand-2@2x.jpg",
-    title: "Streamlined Supply Chain",
-    text: "We offer a comprehensive supply chain solution in collaboration with premier Guangzhou manufacturers, ensuring efficient production and global distribution. Our seamless dropshipping model allows you to focus exclusively on design while we manage all operational aspects. Eliminate inventory concerns and logistical complexities—entrust the entire process to us and witness your creations effortlessly reaching customers worldwide.",
+    title: "World-Class Fulfillment & Supply Chain",
+    text: "Global Scale, Zero Inventory.We provide an end-to-end supply chain solution through a network of premier global manufacturers. Our seamless dropshipping model allows you to focus exclusively on design and marketing while we handle the production, quality control, and worldwide distribution. Scale your business without the traditional headaches of inventory or logistics.",
   },
   {
     link: "./home/brand-3@2x.jpeg",
-    title: "Monetization",
-    text: "We provide full-service management to establish your own personal store. We take responsibility for converting your influence into tangible revenue. Through our comprehensive one-stop service, you can effortlessly monetize your brand without concerns about technical or operational details.",
+    title: "Hands-Free Monetization",
+    text: "Convert Influence into Real Revenue. We offer full-service management to help you launch and grow your own personal store. Our team takes over the operational and technical heavy lifting, allowing you to monetize your brand effortlessly. Experience the freedom to lead your brand while we ensure every transaction translates into tangible growth. ",
   },
 ];
 
@@ -69,7 +69,7 @@ jewelryList.forEach((item) => {
 const infoCard = document.createElement("div");
 infoCard.className = "info-card";
 infoCard.innerHTML = `
-  <h2>Dive into <br>fresh <br>merch <br>creative, <br>novel <br>experiences <br>await.</h2>
+  <h2>Dive into <br>fresh <br>curated <br>aesthetics. <br>Creative, <br>novel <br>experiences <br>await<br>your brand.</h2>
 `;
 jewelryRoot.appendChild(infoCard);
 
@@ -116,11 +116,56 @@ if (videoModal && popupVideo) {
 
 // Success Stories data (from constants)
 const successStoriesList = [
-  { title: "Mom's $30K Side Gig", nickName: "- Amy, Full-time Mom and Jewelry Designer", desc: "\"Dream Brand Studio let me crush my entrepreneurial goals while being there for my family. Their platform made it a breeze to design,produce, and sell my personalized birthstone collection. It's not just a tool; it's a side-hustler's best friend.\"", info: { label: "Amy's Birthstone Success", value: ["- Sold 1,500 pieces in one month", "- Generated $30,000 in revenue"] }, image: { link: "./home/success_stories_03.jpg" } },
-  { title: "Eco-Startup's $100K Boost", nickName: "- Sarah, Eco-Friendly Jewelry Brand Founder", desc: "\"Dream Brand Studio took me from jewelry newbie to startup sensation. Their sustainable options and design templates helped me create buzz-worthy pieces in no time. From concept to funding, they had my back. It's not just a tool; it's a launchpad for entrepreneurs.\"", info: { label: "Sarah's Journey", value: ["- Featured on multiple sustainability blogs in 3 months", "- Secured $100,000 in seed funding"] }, image: { link: "./home/success_stories_02.jpg" } },
-  { title: "Nature's $50K Windfall", nickName: "- Mia, Independent Jewelry Designer", desc: "\"Dream Brand Studio didn't just bring my ideas to life; they supercharged my entire business. In 7 days flat, they turned my nature-inspired concepts into a full-blown collection that flew off the shelves during the holidays. This isn't just a platform;it's rocket fuel for designers' dreams.\"", info: { label: "Mia's Breakthrough", value: ["- Design completed in just 7 days", "-$50,000 revenue in 2 weeks during holiday season"] }, image: { link: "./home/success_stories_01.jpg" } },
-  { title: "24-Hour $75K Frenzy", nickName: "- Chloe, Lifestyle Influencer with 500K followers", desc: "\"Dream Brand Studio is the secret sauce for turning followers into dollars. Their AI designs and market testing nailed my audience's taste, leading to mind-blowing sales. This isn't just a platform;it's an influence amplifier on steroids.\"", info: { label: "Chloe's Influence Triumph", value: ["- Sold 2,000 pieces on Instagram in 24 hours", "- Raked in over $75,000 in sales"] }, image: { link: "./home/success_stories_04.jpg" } },
-  { title: "Old Brand's 40% Sales Surge", nickName: "- Robert Johnson, CEO of Johnson Jewels", desc: "\"Dream Brand Studio breathed new life into our century-old brand.Their trend analysis and AI tools helped us create a collection that resonated with younger buyers. We saw a 40% jump in online sales and became a hit with millennials. It's not just a platform; it's a bridge between tradition and innovation.\"", info: { label: "Johnson Jewels' Rejuvenation", value: ["- Launched trendy capsule collection", "- 40% increase in online sales within 2 months"] }, image: { link: "./home/success_stories_05.jpg" } },
+  {
+    title: "The Legacy Flip: How a Century-Old Brand Found Its New Edge",
+    nickName: "- Robert Johnson | CEO of Johnson Jewels",
+    desc: "\"Honestly, as a century-old brand, my biggest fear was becoming 'irrelevant.' Our vibe was just too safe for younger buyers. DBS didn't just give us cool AI tools; they helped us translate our craftsmanship for the 2026 crowd. We dropped a capsule collection and—no joke—our online sales jumped 40% in just two months. It didn't just boost our bottom line; it breathed new life into our legacy for the digital age.\"",
+    info: {
+      label: "Johnson Jewels' Rejuvenation",
+      value: ["- Launched trendy capsule collection", "- 40% increase in online sales within 2 months"]
+    },
+    image: { link: "./home/success_stories_05.jpg" }
+  },
+  {
+    title: "The $75K Launch: Turning Followers into Buyers Overnight",
+    nickName: "- Chloe | Lifestyle Influencer (500K Followers)",
+    desc: "\"My followers were always begging for merch, but I was terrified of launching something that would flop. DBS was a total game-changer. I could actually test designs with their AI to see what resonated before putting a single cent into production. When we raked in $75,000 in sales in just 24 hours? I was floored. It’s the first time I’ve felt like I actually knew what my audience wanted before I even asked.\"",
+    info: {
+      label: "Chloe's Influence Triumph",
+      value: ["- Sold 2,000 pieces on Instagram in 24 hours", "- Raked in over $75,000 in sales"]
+    },
+    image: { link: "./home/success_stories_04.jpg" }
+  },
+  {
+    title: "Sketch to Sell in 7 Days: Scaling Creativity Without the Busywork",
+    nickName: "- Mia | Independent Jewelry Designer",
+    desc: "\"Scaling a small studio usually feels like a marathon. It used to take me months to get from a sketch to a sellable product. With DBS, I turned my nature-inspired ideas into a pro-level collection in 7 days flat. I made $50,000 over the holidays, and the best part was I didn’t have to sacrifice my creative soul for speed. It just took all the tedious busywork off my plate.\"",
+    info: {
+      label: "Mia's Breakthrough",
+      value: ["- Design completed in just 7 days", "- $50,000 revenue in 2 weeks during holiday season"]
+    },
+    image: { link: "./home/success_stories_01.jpg" }
+  },
+  {
+    title: "The $100K Seed Round: Looking Like a Pro from Day One",
+    nickName: "- Sarah | Founder of an Eco-Friendly Jewelry Brand",
+    desc: "\"When you’re starting an eco-brand from scratch, you don’t exactly have a budget for high-end photographers. DBS leveled the playing field for me. My visuals looked so polished that people thought we were a massive company from day one. That professional look was the key to closing my $100K seed round. It’s not just a tool; it’s the reason investors actually took me seriously.\"",
+    info: {
+      label: "Sarah's Journey",
+      value: ["- Featured on multiple sustainability blogs in 3 months", "- Secured $100,000 in seed funding"]
+    },
+    image: { link: "./home/success_stories_02.jpg" }
+  },
+  {
+    title: "The $30K School Run Success: Running a Business Without Missing a Moment",
+    nickName: "- Amy | Full-time Mom & Jewelry Designer",
+    desc: "\"As a full-time mom, my schedule is pretty much pure chaos. I thought starting a business was totally out of reach, but DBS lets me handle design and marketing in those little gaps between school runs. My birthstone line brought in $30,000 last month, which is just insane. Being able to run a legit business without missing out on my kids’ lives? That’s the real win for me.\"",
+    info: {
+      label: "Amy's Birthstone Success",
+      value: ["- Sold 1,500 pieces in one month", "- Generated $30,000 in revenue"]
+    },
+    image: { link: "./home/success_stories_03.jpg" }
+  },
 ];
 
 // Success Stories (Swiper with Cards effect, matching original)
@@ -158,9 +203,9 @@ const successSwiper = new Swiper('#successSwiper', {
 
 // About Us data
 const aboutUsList = [
-  { icon: "./home/about_us-1@2x.jpeg", title: "Our Brand's Origin", text: "The Birth of a Jewelry Revolution", desc: "Dreambrand.studio emerged with a bold vision to disrupt the jewelry industry. Founded by forward-thinkers at universal gravitation (Beijing Jiahui Times Technology Co., Ltd.), we set out to bridge the gap between influencers and their dreams of owning a successful jewelry brand. Our journey began with a deep understanding of the power influencers hold and the untapped potential in the jewelry market." },
-  { icon: "./home/about_us-2@2x.jpeg", title: "Our Mission Statement", text: "Empowering Influencers, Enriching Lives", desc: "We are dedicated to empowering influencers by providing them with the means to create and market their own unique jewelry lines. Through our integrated services, including AI design, supply chain optimization, and marketing expertise, we enable influencers to share their personal style and vision with the world. Our mission is to help them build a sustainable business that not only brings beauty but also financial independence." },
-  { icon: "./home/about_us-3@2x.jpeg", title: "Our Core Values", text: "The Minds Behind the Magic", desc: "At the heart of our operations are the values of innovation, quality, and collaboration. We constantly strive to innovate in every aspect, from our AI-driven design process to our marketing strategies. Quality is non-negotiable, ensuring that each piece of jewelry meets the highest standards. And we believe in the power of collaboration, working closely with influencers and partners to achieve shared success." },
+  { icon: "./home/about_us-1@2x.jpeg", title: "Our Journey", text: "The Birth of a Jewelry Revolution", desc: "DreamBrand Studio emerged with a bold vision: to democratize high-end design. Founded by a global collective of tech innovators and jewelry experts, we set out to bridge the gap between creative inspiration and a thriving business. Our journey is rooted in a deep understanding of the digital economy and the untapped potential of creator-led brands." },
+  { icon: "./home/about_us-2@2x.jpeg", title: "Our Mission", text: "Empowering Influencers, Enriching Lives", desc: "We are dedicated to providing influencers and entrepreneurs with the ultimate toolkit to build their own unique product lines. Through our integrated AI design ecosystem, optimized supply chain, and comprehensive marketing support, we help creators share their style with the world while building sustainable, independent businesses." },
+  { icon: "./home/about_us-3@2x.jpeg", title: "Our Core Values", text: "The Minds Behind the Magic", desc: "At our core, we believe in the power of radical innovation and uncompromising quality. We don’t just build platforms; we build partnerships. Every design generated and every product delivered meets the highest global standards, ensuring that our success is always shared with the creators we serve." },
 ];
 
 const aboutRoot = document.getElementById("aboutUsCards");

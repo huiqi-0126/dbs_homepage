@@ -220,11 +220,44 @@ body {
   padding-top: 20px;
 }
 
+.dreamBrand .title .label {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: #fff;
+  text-align: center;
+  margin: 40px;
+}
+
 .jewelry .title .label,
-.dreamBrand .title .label,
 .success-stories .label,
 .aboutUs .title .label {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
   color: #fff;
+  text-align: left;
+  margin: 0;
+}
+
+.jewelry .subtitle,
+.dreamBrand .subtitle,
+.success-stories .subtitle,
+.aboutUs .subtitle,
+.flow .subtitle {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-top: 4px;
+  opacity: 0.9;
+  text-align: left;
 }
 
 .jewelry .imageBox .txt h2,
@@ -365,15 +398,46 @@ body {
 }
 
 /* Jewelry cards mapping */
-.jewelry {
+.jewelry.screen {
   /* Ensure full width styling if needed, though .screen handles most */
   width: 100%;
+  justify-content: flex-start;
+}
+
+.jewelry .hero {
+  max-width: 1500px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+  margin-top: 20px;
 }
 
 
 .jewelry .title .label {
   color: #fff;
-  /* White title */
+}
+
+.jewelry .title {
+  margin: 10px 0;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: #fff;
+  text-align: left;
+}
+
+.jewelry .subtitle {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-top: 4px;
+  opacity: 0.9;
+  text-align: left;
+  margin-bottom: 32px;
 }
 
 /* Container: 4 columns grid (3 for images, 1 for text) */
@@ -383,7 +447,7 @@ body {
   margin: 0 auto;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 24px;
+  gap: 16px;
 }
 
 /* Info card (text) spanning 2 rows */
@@ -393,7 +457,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 40px;
+  padding: 24px;
   color: #fff;
 }
 
@@ -410,11 +474,10 @@ body {
 
 .jewelry .imageBox {
   width: 100%;
-  height: 320px;
+  height: 280px;
   position: relative;
   overflow: hidden;
   border-radius: 0;
-  /* Sharp corners or slight radius? Image looks sharp/small radius */
 }
 
 .jewelry .imageBox img {
@@ -447,10 +510,28 @@ body {
   font-weight: 700;
   color: #fff;
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: 20px;
   text-transform: none;
   /* User image shows sentence case */
   text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.landing-subtitle {
+  font-family: 'Oswald', sans-serif;
+  font-size: 32px;
+  font-weight: 400;
+  color: #fff;
+  text-align: center;
+  margin: 0 0 10px 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+.landing-desc {
+  font-size: 22px;
+  color: rgba(255, 255, 255, 0.8);
+  text-align: center;
+  margin: 0 0 50px 0;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
 }
 
 .landing-gallery {
@@ -606,24 +687,28 @@ body {
 
 /* DreamBrand container override: match original 3-card flex layout */
 .dreamBrand .container {
-  width: 1364px;
+  max-width: 1500px;
+  width: 100%;
   margin: 0 auto;
   display: flex;
   gap: 52px;
-  justify-content: center;
-  align-items: stretch
+  justify-content: flex-start;
+  align-items: stretch;
+  padding: 0;
 }
 
 /* About Us cards mapping */
 
 /* About Us container overrides to match original Flex layout */
 .aboutUs .container {
-  width: 1800px;
+  max-width: 1500px;
+  width: 100%;
   margin: 0 auto;
   display: flex;
   gap: 32px;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: stretch;
+  padding: 0;
 }
 
 .aboutUs .itemBox {
@@ -744,12 +829,26 @@ body {
 }
 
 .success-stories .label {
-  font-weight: bold;
-  font-size: 40px;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
   color: #fff;
   text-align: center;
-  margin-top: 10px;
-  margin-bottom: 10px;
+  margin: 0;
+}
+
+.success-stories .subtitle {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-top: 4px;
+  opacity: 0.9;
+  text-align: center;
+  margin-bottom: 40px;
 }
 
 .success-stories .title {
@@ -883,7 +982,26 @@ body {
 }
 
 .aboutUs .label {
-  margin-bottom: 24px;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  color: #fff;
+  text-align: left;
+  margin: 0 0 4px 0;
+}
+
+.aboutUs .subtitle {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-top: 4px;
+  margin-bottom: 40px;
+  opacity: 0.9;
+  text-align: left;
 }
 
 /* Footer mapped into floating panel screen */
@@ -1109,16 +1227,17 @@ body::before {
 /* White rounded panel to float above background */
 .panel {
   display: inline-block;
-  width: 20Success Stories00px;
+  max-width: 1500px;
+  width: 100%;
   height: auto;
   margin: 0 auto;
-  padding: 20px 28px 44px;
   background: #000;
   border-radius: 24px;
   box-shadow: 0 24px 64px rgba(0, 0, 0, 0.28);
   backdrop-filter: saturate(110%) blur(2px);
   position: relative;
   z-index: 1;
+  text-align: left;
 }
 
 
@@ -1292,33 +1411,40 @@ body::before {
 
 .ring-category .hero {
   max-width: 1500px;
+  width: 100%;
   margin: 0 auto;
-  padding: 8px 28px 18px;
-  margin-top: 40px;
+  padding: 8px 28px 12px;
+  margin-top: 20px;
+  text-align: left;
 }
 
 .ring-category .title {
-  font-weight: 900;
-  font-size: 36px;
-  line-height: 1.08;
-  letter-spacing: .2px
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
 }
 
 .ring-category .subtitle {
-  color: #dadada;
-  font-size: 16px;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 400;
   line-height: 1.6;
-  margin-top: 8px
+  margin-top: 4px;
+  opacity: 0.9;
 }
 
 .ring-category .stage {
   position: relative;
-  width: 1380px;
-  margin: 18px auto;
+  max-width: 1500px;
+  width: 100%;
+  margin: 12px auto;
   padding: 0 28px;
   display: flex;
-  gap: 24px;
-  flex-wrap: nowrap
+  gap: 20px;
+  flex-wrap: nowrap;
 }
 
 .ring-category .category-nav {
@@ -1331,7 +1457,8 @@ body::before {
 }
 
 .ring-category .category-nav .arrow {
-  margin-right: -10px;
+  margin-left: -20px;
+  margin-right: -20px;
   pointer-events: auto;
   background: transparent;
   border: none;
@@ -1340,7 +1467,7 @@ body::before {
   display: grid;
   place-items: center;
   cursor: pointer;
-  opacity: .95
+  opacity: .95;
 }
 
 .ring-category .category-nav .arrow img {
@@ -1502,26 +1629,43 @@ body::before {
 
 .ring-category .chips {
   max-width: 1500px;
-  margin: 22px auto 36px;
+  width: 100%;
+  margin: 16px auto 24px;
   padding: 0 28px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 12px
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.ring-category .chip-guide {
+  font-family: 'Oswald', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #fff;
+  line-height: 1.2;
+  text-align: left;
+  text-transform: uppercase;
+  min-width: 300px;
 }
 
 .ring-category .chip {
-  padding: 8px 16px;
-  background: var(--chip);
-  border: 1px solid #2a2a2a;
-  color: #e5e5e5;
-  border-radius: 18px;
+  padding: 6px 20px;
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.82);
+  color: #fff;
+  border-radius: 24px;
   font-size: 14px;
   text-decoration: none;
-  display: inline-block
+  display: inline-block;
+  white-space: nowrap;
+  transition: all 0.3s ease;
 }
 
 .ring-category .chip:hover {
-  border-color: #555
+  background: #fff;
+  color: #000;
+  border-color: #fff;
 }
 
 @media (max-width:1400px) {
@@ -1565,27 +1709,42 @@ body::before {
 }
 
 .flow .stage {
-  max-width: var(--maxw);
+  max-width: 1500px;
+  width: 100%;
   margin: 60px auto 0;
   padding: 0 28px;
   display: flex;
   flex-direction: column;
-  gap: 36px;
-  align-items: flex-start
+  gap: 20px;
+  align-items: flex-start;
+  text-align: left;
 }
 
 .flow .stage h1 {
-  font-size: 40px;
-  line-height: 1.15;
-  margin: 0 0 16px;
-  font-weight: 900
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 44px;
+  line-height: 1.1;
+  letter-spacing: -0.5px;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.flow .subtitle {
+  color: #fff;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.6;
+  margin-top: 4px;
+  margin-bottom: 20px;
+  opacity: 0.9;
 }
 
 .flow .copy p {
-  font-size: 20px;
-  line-height: 1.55;
+  font-size: 18px;
+  line-height: 1.6;
   color: #e6e6e6;
-  margin: 6px 0
+  margin: 6px 0;
 }
 
 .flow .copy p .emoji {

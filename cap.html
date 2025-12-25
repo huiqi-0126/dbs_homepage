@@ -1,204 +1,606 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="we set out to bridge the gap between influencers and their dreams of owning a successful jewelry brand." />
-    <title>Dreambrand AI:Free AI design template for fasion | Dreambrand AI</title>
-    <style>
-      :root{
-        --bg:#000; --text:#fff; --muted:#c8c8c8; --accent:#ff5a2f; --panel:#0f0f0f; --border:#222; --maxw:1500px;
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+    content="we set out to bridge the gap between influencers and their dreams of owning a successful jewelry brand." />
+  <title>Dreambrand AI:Free AI design template for fasion | Dreambrand AI</title>
+  <style>
+    :root {
+      --bg: #000;
+      --text: #fff;
+      --muted: #c8c8c8;
+      --accent: #ff5a2f;
+      --panel: #0f0f0f;
+      --border: #222;
+      --maxw: 1500px;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial
+    }
+
+    /* Top site nav (like homeLanding), solid black background to hide page bg image */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 28px;
+      background: #000;
+      color: #fff;
+      border-bottom: 1px solid #1f1f1f;
+    }
+
+    .site-nav .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .site-nav .brand .logo {
+      font-weight: 900;
+      letter-spacing: 1px;
+      font-size: 28px;
+    }
+
+    .site-nav .brand .sub {
+      font-size: 12px;
+      color: #b0b0b0;
+    }
+
+    .site-nav .menu {
+      display: flex;
+      gap: 24px;
+    }
+
+    .site-nav .menu a {
+      color: #cfcfcf;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .site-nav .menu a:hover {
+      color: #fff;
+    }
+
+    /* Hero section */
+    .hero {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 20px 28px 28px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 28px;
+      align-items: center
+    }
+
+    .hero h1 {
+      font-weight: 900;
+      font-size: 56px;
+      line-height: 1.12;
+      letter-spacing: .3px;
+      margin: 0 0 14px
+    }
+
+    .hero p {
+      color: #d0d0d0;
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 620px
+    }
+
+    .hero .cta {
+      display: inline-block;
+      margin-top: 18px;
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 700;
+      box-shadow: 0 10px 28px rgba(255, 90, 47, .3)
+    }
+
+    /* Right mosaic (4x4) */
+    .mosaic {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px
+    }
+
+    .tile {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1/1;
+      overflow: hidden;
+      border-radius: 6px;
+      background: #121212
+    }
+
+    .tile img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    /* Logos bar (white strip) */
+    .logos {
+      max-width: var(--maxw);
+      margin: 24px auto 0;
+      padding: 0 28px
+    }
+
+    .logos img {
+      height: 28px;
+      width: auto;
+      filter: grayscale(100%)
+    }
+
+    /* Centered single image strip */
+    .center-strip {
+      max-width: var(--maxw);
+      margin: 24px auto 0;
+      padding: 0 28px;
+      display: flex;
+      justify-content: center;
+      align-items: center
+    }
+
+    .center-strip img {
+      max-width: 100%;
+      height: auto;
+      display: block
+    }
+
+    /* Section title centered */
+    .section-title {
+      margin: 42px auto 18px;
+      text-align: center;
+      max-width: var(--maxw);
+      padding: 0 28px
+    }
+
+    .section-title h2 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: .2px
+    }
+
+    /* Large gallery grid */
+    .gallery {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 0 28px
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 8px
+    }
+
+    .grid .tile {
+      border-radius: 4px;
+      cursor: pointer
+    }
+
+    /* Skeleton placeholders for slow-loading gallery */
+    .tile.skeleton {
+      position: relative;
+      pointer-events: none;
+      background: #121212
+    }
+
+    .tile.skeleton::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0));
+      transform: translateX(-100%);
+      animation: shimmer 1.6s ease-in-out infinite
+    }
+
+    @keyframes shimmer {
+      100% {
+        transform: translateX(100%)
       }
-      *{box-sizing:border-box}
-      html,body{height:100%}
-      body{margin:0; background:var(--bg); color:var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial}
+    }
 
-/* Top site nav (like homeLanding), solid black background to hide page bg image */
-.site-nav { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: 18px 28px; background: #000; color: #fff; border-bottom: 1px solid #1f1f1f; }
-.site-nav .brand { display: flex; flex-direction: column; gap: 6px; }
-.site-nav .brand .logo { font-weight: 900; letter-spacing: 1px; font-size: 28px; }
-.site-nav .brand .sub { font-size: 12px; color: #b0b0b0; }
-.site-nav .menu { display: flex; gap: 24px; }
-.site-nav .menu a { color: #cfcfcf; text-decoration: none; font-size: 14px; }
-.site-nav .menu a:hover { color: #fff; }
+    /* How-to steps */
+    .how {
+      max-width: var(--maxw);
+      margin: 52px auto 0;
+      padding: 0 28px
+    }
 
-      /* Hero section */
-      .hero{max-width:var(--maxw); margin:0 auto; padding:20px 28px 28px; display:grid; grid-template-columns: 1.1fr 1fr; gap:28px; align-items:center}
-      .hero h1{font-weight:900; font-size:56px; line-height:1.12; letter-spacing:.3px; margin:0 0 14px}
-      .hero p{color:#d0d0d0; font-size:16px; line-height:1.7; max-width:620px}
-      .hero .cta{display:inline-block; margin-top:18px; background:var(--accent); color:#fff; padding:12px 18px; border-radius:6px; text-decoration:none; font-weight:700; box-shadow:0 10px 28px rgba(255,90,47,.3)}
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 1fr;
+      gap: 32px;
+      align-items: stretch
+    }
 
-      /* Right mosaic (4x4) */
-      .mosaic{display:grid; grid-template-columns:repeat(4, 1fr); gap:6px}
-      .tile{position:relative; width:100%; aspect-ratio:1/1; overflow:hidden; border-radius:6px; background:#121212}
-      .tile img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+    .step {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      height: 100%
+    }
 
-      /* Logos bar (white strip) */
-      .logos{max-width:var(--maxw); margin:24px auto 0; padding:0 28px}
-      .logos img{height:28px; width:auto; filter:grayscale(100%)}
+    .step .thumb {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+      height: 420px;
+      overflow: hidden
+    }
 
-      /* Centered single image strip */
-      .center-strip{max-width:var(--maxw); margin:24px auto 0; padding:0 28px; display:flex; justify-content:center; align-items:center}
-      .center-strip img{max-width:100%; height:auto; display:block}
+    .step .thumb .tile {
+      aspect-ratio: 1/1
+    }
 
-      /* Section title centered */
-      .section-title{margin:42px auto 18px; text-align:center; max-width:var(--maxw); padding:0 28px}
-      .section-title h2{font-size:28px; font-weight:800; letter-spacing:.2px}
+    .step .example {
+      aspect-ratio: 1/1;
+      max-height: 420px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 12px
+    }
 
-      /* Large gallery grid */
-      .gallery{max-width:var(--maxw); margin:0 auto; padding:0 28px}
-      .grid{display:grid; grid-template-columns:repeat(10, 1fr); gap:8px}
-      .grid .tile{border-radius:4px; cursor:pointer}
-      /* Skeleton placeholders for slow-loading gallery */
-      .tile.skeleton{position:relative; pointer-events:none; background:#121212}
-      .tile.skeleton::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.08), rgba(255,255,255,0)); transform:translateX(-100%); animation:shimmer 1.6s ease-in-out infinite}
-      @keyframes shimmer{100%{transform:translateX(100%)}}
+    .step .example img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block
+    }
 
-      /* How-to steps */
-      .how{max-width:var(--maxw); margin:52px auto 0; padding:0 28px}
-      .steps{display:grid; grid-template-columns:repeat(3, 1fr); grid-auto-rows:1fr; gap:32px; align-items:stretch}
-      .step{background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:18px; display:flex; flex-direction:column; height:100%}
-      .step .thumb{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:12px; height:420px; overflow:hidden}
-      .step .thumb .tile{aspect-ratio:1/1}
-      .step .example{aspect-ratio:1/1; max-height:420px; border-radius:8px; overflow:hidden; margin-bottom:12px}
-      .step .example img{width:100%; height:100%; object-fit:cover; display:block}
-      .step h3{font-size:22px; font-weight:800; margin:6px 0}
-      .step p{color:#cfcfcf; font-size:14px; line-height:1.6}
+    .step h3 {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 6px 0
+    }
 
-      /* Pricing cards */
-      .pricing{max-width:var(--maxw); margin:52px auto 80px; padding:0 28px}
-      .switch{display:flex; justify-content:center; margin-bottom:16px}
-      .switch .seg{background:#161616; border:1px solid #2a2a2a; border-radius:24px; padding:6px; display:inline-flex; gap:6px}
-      .seg a{color:#cfcfcf; text-decoration:none; padding:8px 16px; border-radius:18px}
-      .seg a.active{background:#fff; color:#000}
-      .plans{display:grid; grid-template-columns:repeat(4, 1fr); gap:18px;}
-      .plan{background:#0f0f0f; border:1px solid #2a2a2a; border-radius:12px; padding:18px}
-      .plan h4{font-size:18px; font-weight:800; margin:6px 0 12px;text-align: center;}
-      .price{font-size:20px; font-weight:700; margin-bottom:12px;text-align: center;padding:12px 0}
-      .description{font-size:14px; margin-bottom:12px; text-align: center;padding:12px 0}
-      .plan ul{list-style:none; padding-left:0; margin:0; color:#cfcfcf}
-      .plan ul li{padding:6px 0; border-top:1px dashed #222}
+    .step p {
+      color: #cfcfcf;
+      font-size: 14px;
+      line-height: 1.6
+    }
 
-      /* Modal popup (image preview with details) */
-      .modal{position:fixed; inset:0; display:none; align-items:center; justify-content:center; z-index:1000}
-      .modal.open{display:flex}
-      .modal .overlay{position:absolute; inset:0; background:rgba(0,0,0,.6)}
-      .modal .dialog{position:relative; background:#fff; color:#000; width:90%; max-width:1000px; border-radius:12px; padding:28px; box-shadow:0 20px 60px rgba(0,0,0,.35)}
-      .modal .close{position:absolute; top:12px; right:12px; background:transparent; border:none; font-size:28px; line-height:1; cursor:pointer; color:#666}
-      .modal .content{display:grid; grid-template-columns: 1.1fr 1fr; gap:32px; align-items:start}
-      .modal .left img{width:100%; height:auto; border-radius:8px}
-      .modal .right .title{font-size:26px; font-weight:900; line-height:1.1; margin:0 0 24px}
-      .modal .right .label{font-size:20px; font-weight:800; margin:12px 0 10px}
-      .modal .right .ref-thumb{width:120px; height:120px; border-radius:10px; overflow:hidden; background:#eee; margin-bottom:14px}
-      .modal .right .ref-thumb img{width:100%; height:100%; object-fit:cover}
-      .modal .right .info{display:grid; gap:10px; margin:12px 0 22px}
-      .modal .right .info .row{font-size:18px}
-      .modal .right .cta{display:inline-block; background:var(--accent); color:#fff; padding:16px 24px; border-radius:8px; font-weight:800; text-decoration:none; font-size:20px}
+    /* Pricing cards */
+    .pricing {
+      max-width: var(--maxw);
+      margin: 52px auto 80px;
+      padding: 0 28px
+    }
 
-      @media (max-width:1200px){
-        .hero{grid-template-columns: 1fr}
-        .plans{grid-template-columns:1fr 1fr}
-        .grid{grid-template-columns:repeat(6,1fr)}
-        .step .thumb{grid-template-columns:repeat(3,1fr); height:280px}
-        .step .example{max-height:280px}
+    .switch {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px
+    }
+
+    .switch .seg {
+      background: #161616;
+      border: 1px solid #2a2a2a;
+      border-radius: 24px;
+      padding: 6px;
+      display: inline-flex;
+      gap: 6px
+    }
+
+    .seg a {
+      color: #cfcfcf;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 18px
+    }
+
+    .seg a.active {
+      background: #fff;
+      color: #000
+    }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+
+    .plan {
+      background: #0f0f0f;
+      border: 1px solid #2a2a2a;
+      border-radius: 12px;
+      padding: 18px
+    }
+
+    .plan h4 {
+      font-size: 18px;
+      font-weight: 800;
+      margin: 6px 0 12px;
+      text-align: center;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      text-align: center;
+      padding: 12px 0
+    }
+
+    .description {
+      font-size: 14px;
+      margin-bottom: 12px;
+      text-align: center;
+      padding: 12px 0
+    }
+
+    .plan ul {
+      list-style: none;
+      padding-left: 0;
+      margin: 0;
+      color: #cfcfcf
+    }
+
+    .plan ul li {
+      padding: 6px 0;
+      border-top: 1px dashed #222
+    }
+
+    /* Modal popup (image preview with details) */
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000
+    }
+
+    .modal.open {
+      display: flex
+    }
+
+    .modal .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, .6)
+    }
+
+    .modal .dialog {
+      position: relative;
+      background: #fff;
+      color: #000;
+      width: 90%;
+      max-width: 1000px;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, .35)
+    }
+
+    .modal .close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: transparent;
+      border: none;
+      font-size: 28px;
+      line-height: 1;
+      cursor: pointer;
+      color: #666
+    }
+
+    .modal .content {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 32px;
+      align-items: start
+    }
+
+    .modal .left img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px
+    }
+
+    .modal .right .title {
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.1;
+      margin: 0 0 24px
+    }
+
+    .modal .right .label {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 12px 0 10px
+    }
+
+    .modal .right .ref-thumb {
+      width: 120px;
+      height: 120px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #eee;
+      margin-bottom: 14px
+    }
+
+    .modal .right .ref-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover
+    }
+
+    .modal .right .info {
+      display: grid;
+      gap: 10px;
+      margin: 12px 0 22px
+    }
+
+    .modal .right .info .row {
+      font-size: 18px
+    }
+
+    .modal .right .cta {
+      display: inline-block;
+      background: var(--accent);
+      color: #fff;
+      padding: 16px 24px;
+      border-radius: 8px;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 20px
+    }
+
+    @media (max-width:1200px) {
+      .hero {
+        grid-template-columns: 1fr
       }
-    </style>
-  </head>
-  <body>
-    <!-- Header (same as categoryRing.html) -->
-    <header class="site-nav">
-      <div class="brand">
-        <div class="logo"><a href="https://dreambrand.studio" style="color:inherit; text-decoration:none;">DREAMBRAND</a></div>
-        <div class="sub">Launch better and faster, delivering visuals that sell.</div>
+
+      .plans {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .grid {
+        grid-template-columns: repeat(6, 1fr)
+      }
+
+      .step .thumb {
+        grid-template-columns: repeat(3, 1fr);
+        height: 280px
+      }
+
+      .step .example {
+        max-height: 280px
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header (same as categoryRing.html) -->
+  <header class="site-nav">
+    <div class="brand">
+      <div class="logo"><a href="https://dreambrand.studio" style="color:inherit; text-decoration:none;"><img
+            style="width: auto;height: 35px;" src="./home/logo2.png" alt=""></a>
       </div>
-      <nav class="menu">
-        <a href="https://ai.dreambrand.studio/tools/inspiration">Create</a>
-        <a href="https://ai.dreambrand.studio/space/avator">Gallery</a>
-        <a href="https://ai.dreambrand.studio/">Explore</a>
-        <a href="https://ai.dreambrand.studio/signin">Log in</a>
-      </nav>
-    </header>
-
-    <!-- Hero: left text, right 4x4 mosaic -->
-    <section class="hero">
-      <div>
-        <h1>Beautiful Cap photos, without expensive photo shoots</h1>
-        <p>Create studio-quality product images and viral visuals in seconds. Each AI-trained template is optimized for scene, model, and vibe — delivering visuals that truly sell.</p>
-        <a class="cta" href="https://ai.dreambrand.studio/signup">Get 10 free photos every month</a>
-      </div>
-      <div class="mosaic" id="capMosaic" aria-hidden="true"></div>
-    </section>
-
-    <!-- Logos strip -->
-    <section class="center-strip">      
-        <img src="./home/cap-1.jpg" alt="brand1"/>
-    </section>
-
-    <!-- Centered section title -->
-    <div class="section-title">
-      <h2>Cap AI product photos for every scent, mood, and occasion</h2>
+      <div class="sub">Craft stunning product aesthetics with AI in a heartbeat.</div>
     </div>
+    <nav class="menu">
+      <a href="https://ai.dreambrand.studio/">Explore</a>
+      <a href="https://ai.dreambrand.studio/payment">Pricing</a>
+    </nav>
+  </header>
 
-    <!-- Large mosaic gallery (load from home/bag/cap/dynamic) -->
-    <section class="gallery">
-      <div class="grid" id="capDynamicGallery"></div>
-    </section>
+  <!-- Hero: left text, right 4x4 mosaic -->
+  <section class="hero">
+    <div>
+      <h1>Beautiful Cap photos, without expensive photo shoots</h1>
+      <p>Create studio-quality product images and viral visuals in seconds. Each AI-trained template is optimized for
+        scene, model, and vibe — delivering visuals that truly sell.</p>
+      <a class="cta" href="https://ai.dreambrand.studio/signup">Get 10 free photos every month</a>
+    </div>
+    <div class="mosaic" id="capMosaic" aria-hidden="true"></div>
+  </section>
 
-    <!-- Image details modal -->
-    <div class="modal" id="imageModal" aria-hidden="true">
-      <div class="overlay" data-close></div>
-      <div class="dialog">
-        <button class="close" aria-label="Close" data-close>&times;</button>
-        <div class="content">
-          <div class="left">
-            <img id="modalMainImage" src="" alt="Selected image"/>
+  <!-- Logos strip -->
+  <section class="center-strip">
+    <img src="./home/cap-1.jpg" alt="brand1" />
+  </section>
+
+  <!-- Centered section title -->
+  <div class="section-title">
+    <h2>Cap AI product photos for every scent, mood, and occasion</h2>
+  </div>
+
+  <!-- Large mosaic gallery (load from home/bag/cap/dynamic) -->
+  <section class="gallery">
+    <div class="grid" id="capDynamicGallery"></div>
+  </section>
+
+  <!-- Image details modal -->
+  <div class="modal" id="imageModal" aria-hidden="true">
+    <div class="overlay" data-close></div>
+    <div class="dialog">
+      <button class="close" aria-label="Close" data-close>&times;</button>
+      <div class="content">
+        <div class="left">
+          <img id="modalMainImage" src="" alt="Selected image" />
+        </div>
+        <div class="right">
+          <div id="apiPromptTitle" class="title">Standing on a wooden table, surrounded by vanilla beans, product
+            photography</div>
+          <div class="label">Reference image</div>
+          <div class="ref-thumb"><img id="modalThumb" src="" alt="Reference" /></div>
+          <div class="info">
+            <div class="row">Dimensions 2048 × 2048</div>
+            <div class="row">Generation mode GENERATE+</div>
           </div>
-          <div class="right">
-            <div id="apiPromptTitle" class="title">Standing on a wooden table, surrounded by vanilla beans, product photography</div>
-            <div class="label">Reference image</div>
-            <div class="ref-thumb"><img id="modalThumb" src="" alt="Reference"/></div>
-            <div class="info">
-              <div class="row">Dimensions 2048 × 2048</div>
-              <div class="row">Generation mode GENERATE+</div>
-            </div>
-            <a class="cta" href="https://ai.dreambrand.studio/tools/inspiration" target="_blank" rel="noopener">Use this template</a>
-          </div>
+          <a class="cta" href="https://ai.dreambrand.studio/tools/inspiration" target="_blank" rel="noopener">Use this
+            template</a>
         </div>
       </div>
     </div>
+  </div>
 
-    <!-- How-to steps -->
-    <section class="how">
-      <h2 style="text-align:center; font-size:28px; font-weight:800; margin:0 0 18px">How to get beautiful Cap photos & Viral Videos</h2>
-      <div class="steps">
-        <div class="step">
-          <div class="thumb" id="capThumbStatic"></div>
-          <h3>1. Choose background</h3>
-          <p>Pick from 100+ themes & scenes. Different vibes to match your brand and product.</p>
-        </div>
-        <div class="step">
-          <div class="thumb" id="capThumbDynamic"></div>
-          <h3>2. Choose vibe & models</h3>
-          <p>Select the mood and model type. AI sets the best scene for your product.</p>
-        </div>
-        <div class="step">
-          <div >
-            <div class="example"><img id="examplePreview" src="./home/example-1.jpg" alt="thumb"/></div>
-          </div>
-          <h3>3. Get product photos & Viral videos</h3>
-          <p>AI generates stunning photos and videos instantly. Replace backgrounds to fit your perfect vibe.</p>
-        </div>
+  <!-- How-to steps -->
+  <section class="how">
+    <h2 style="text-align:center; font-size:28px; font-weight:800; margin:0 0 18px">How to get beautiful Cap photos &
+      Viral Videos</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="thumb" id="capThumbStatic"></div>
+        <h3>1. Choose background</h3>
+        <p>Pick from 100+ themes & scenes. Different vibes to match your brand and product.</p>
       </div>
-    </section>
+      <div class="step">
+        <div class="thumb" id="capThumbDynamic"></div>
+        <h3>2. Choose vibe & models</h3>
+        <p>Select the mood and model type. AI sets the best scene for your product.</p>
+      </div>
+      <div class="step">
+        <div>
+          <div class="example"><img id="examplePreview" src="./home/example-1.jpg" alt="thumb" /></div>
+        </div>
+        <h3>3. Get product photos & Viral videos</h3>
+        <p>AI generates stunning photos and videos instantly. Replace backgrounds to fit your perfect vibe.</p>
+      </div>
+    </div>
+  </section>
 
-    <!-- Pricing section -->
-    <section class="pricing">
-      <h2 style="text-align:center; font-size:28px; font-weight:800; margin:0 0 18px">Get beautiful product photos in seconds</h2>
-      <div class="plans">
-        <div class="plan">
-          <h4>Free</h4>
-          <div class="description">For solo innovators</div>
-          <ul>
+  <!-- Pricing section -->
+  <section class="pricing">
+    <h2 style="text-align:center; font-size:28px; font-weight:800; margin:0 0 18px">Get beautiful product photos in
+      seconds</h2>
+    <div class="plans">
+      <div class="plan">
+        <h4>Free</h4>
+        <div class="description">For solo innovators</div>
+        <ul>
           <ul>
             <li>✖ Priority Generation Speed</li>
             <li>✔ 2 Tasks Execution at once</li>
@@ -214,11 +616,11 @@
             <li>✔ AI Fashion Style Creation</li>
             <li>✔ Fashion-style Templates Access</li>
           </ul>
-        </div>
-        <div class="plan">
-                    <h4>Basic</h4>
-          <div class="price">$8 / month</div>
-          <ul>
+      </div>
+      <div class="plan">
+        <h4>Basic</h4>
+        <div class="price">$8 / month</div>
+        <ul>
           <ul>
             <li>✖ Priority Generation Speed</li>
             <li>✔ 2 Tasks Execution at once</li>
@@ -236,11 +638,11 @@
             <li>✔ AI Fashion Style Creation</li>
             <li>✔ Fashion-style Templates Access</li>
           </ul>
-        </div>
-        <div class="plan">
-                    <h4>Pro</h4>
-          <div class="price">$24 / month</div>
-          <ul>
+      </div>
+      <div class="plan">
+        <h4>Pro</h4>
+        <div class="price">$24 / month</div>
+        <ul>
           <ul>
             <li>✔ Priority Generation Speed</li>
             <li>✔ 4 Tasks Execution at once</li>
@@ -261,11 +663,11 @@
             <li>✔ New templates early access</li>
             <li>✔ New fashion sets early access</li>
           </ul>
-        </div>
-        <div class="plan">
-                  <h4>Ultra</h4>
-          <div class="price">$48 / month</div>
-          <ul>
+      </div>
+      <div class="plan">
+        <h4>Ultra</h4>
+        <div class="price">$48 / month</div>
+        <ul>
           <ul>
             <li>✔ Priority Generation Speed</li>
             <li>✔ 6 Tasks Execution at once</li>
@@ -286,234 +688,235 @@
             <li>✔ New templates early access</li>
             <li>✔ New fashion sets early access</li>
           </ul>
-        </div>
       </div>
-    </section>
+    </div>
+  </section>
   </br></br></br>
-  </body>
- </html>
-    <script>
-      (function(){
-        const params = new URLSearchParams(window.location.search);
-        const allowed = ['ring','necklace','glasses','bag'];
-        const catParam = (params.get('cat') || 'ring').toLowerCase();
-        const cat = allowed.includes(catParam) ? catParam : 'ring';
+</body>
 
-        // Map example image to category: ring→1, necklace→2, glasses→3, bag→4
-        const exampleMap = {
-          ring: './home/example-1.jpg',
-          necklace: './home/example-2.jpg',
-          glasses: './home/example-3.jpg',
-          bag: './home/example-4.jpg'
+</html>
+<script>
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const allowed = ['ring', 'necklace', 'glasses', 'bag'];
+    const catParam = (params.get('cat') || 'ring').toLowerCase();
+    const cat = allowed.includes(catParam) ? catParam : 'ring';
+
+    // Map example image to category: ring→1, necklace→2, glasses→3, bag→4
+    const exampleMap = {
+      ring: './home/example-1.jpg',
+      necklace: './home/example-2.jpg',
+      glasses: './home/example-3.jpg',
+      bag: './home/example-4.jpg'
+    };
+    const exampleImg = document.getElementById('examplePreview') || document.querySelector('.how .step .example img');
+    if (exampleImg) exampleImg.src = exampleMap[cat] || exampleMap['ring'];
+
+    const IMG_EXT = /\.(png|jpe?g|webp|gif|svg)$/i;
+    // Store API reference image URL (base + path) for modal thumb
+    let apiRefImageUrl = '';
+
+    async function loadNames(base) {
+      // Parse directory index directly (images.json disabled)
+      try {
+        const res = await fetch(base);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const html = await res.text();
+        const hrefs = Array.from(html.matchAll(/href=\"([^\"]+)\"/g)).map(m => m[1]);
+        const names = hrefs.filter(h => IMG_EXT.test(h));
+        return names;
+      } catch (e) {/* ignore */ }
+      return [];
+    }
+
+    function createTile(src, alt) {
+      const tile = document.createElement('div');
+      tile.className = 'tile';
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = alt;
+      tile.appendChild(img);
+      return tile;
+    }
+
+    function openModal(src) {
+      const modal = document.getElementById('imageModal');
+      const main = document.getElementById('modalMainImage');
+      const thumb = document.getElementById('modalThumb');
+      if (modal && main && thumb) {
+        main.src = src;
+        // Use API reference image for the small thumb if available
+        thumb.src = apiRefImageUrl || src;
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('imageModal');
+      if (modal) {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Close handlers (overlay, close button, ESC)
+    document.addEventListener('click', (e) => {
+      const target = e.target;
+      if (target && target.hasAttribute && target.hasAttribute('data-close')) {
+        closeModal();
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    async function populate(containerId, base, limit) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const names = await loadNames(base);
+      const list = names.slice(0, limit);
+      const fragment = document.createDocumentFragment();
+      list.forEach((name, i) => {
+        const tile = createTile(base + name, `${base}-tile-${i}`);
+        fragment.appendChild(tile);
+      });
+      container.innerHTML = '';
+      container.appendChild(fragment);
+    }
+
+    // Helpers for skeleton rendering
+    function getGridColumnCount(container) {
+      const style = window.getComputedStyle(container);
+      const cols = style.getPropertyValue('grid-template-columns');
+      const count = cols ? cols.split(' ').filter(Boolean).length : 10;
+      return count || 10;
+    }
+    function renderSkeleton(containerId, rows) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const cols = getGridColumnCount(container);
+      const count = Math.max(1, rows) * Math.max(1, cols);
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const sk = document.createElement('div');
+        sk.className = 'tile skeleton';
+        fragment.appendChild(sk);
+      }
+      container.innerHTML = '';
+      container.appendChild(fragment);
+    }
+    async function populateLocalProgressive(containerId, base, limit) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const skeletons = Array.from(container.querySelectorAll('.tile.skeleton'));
+      const names = await loadNames(base);
+      const list = names.slice(0, limit);
+      list.forEach((name, i) => {
+        const src = base + name;
+        const img = new Image();
+        img.src = src;
+        img.alt = `${base}-tile-${i}`;
+        img.onload = () => {
+          const tile = createTile(src, `${base}-tile-${i}`);
+          tile.addEventListener('click', () => openModal(src));
+          if (skeletons[i]) skeletons[i].replaceWith(tile); else container.appendChild(tile);
         };
-        const exampleImg = document.getElementById('examplePreview') || document.querySelector('.how .step .example img');
-        if (exampleImg) exampleImg.src = exampleMap[cat] || exampleMap['ring'];
+      });
+    }
 
-        const IMG_EXT = /\.(png|jpe?g|webp|gif|svg)$/i;
-        // Store API reference image URL (base + path) for modal thumb
-        let apiRefImageUrl = '';
-
-        async function loadNames(base){
-          // Parse directory index directly (images.json disabled)
-          try{
-            const res = await fetch(base);
-            if(!res.ok) throw new Error('HTTP '+res.status);
-            const html = await res.text();
-            const hrefs = Array.from(html.matchAll(/href=\"([^\"]+)\"/g)).map(m=>m[1]);
-            const names = hrefs.filter(h=>IMG_EXT.test(h));
-            return names;
-          }catch(e){/* ignore */}
-          return [];
+    // Helper: fetch JSON with CORS-friendly fallback (only for dev localhost)
+    async function fetchJsonWithCors(url) {
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return await res.json();
+      } catch (err) {
+        const origin = (typeof window !== 'undefined' && window.location && window.location.origin) || '';
+        const isLocal = /^(https?:\/\/)(localhost|127\.0\.0\.1)/i.test(origin);
+        // Only attempt proxy fallback during local dev to avoid affecting production
+        if (!isLocal) throw err;
+        const candidates = [
+          u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
+          u => 'https://cors.isomorphic-git.org/' + u
+        ];
+        for (const make of candidates) {
+          try {
+            const proxyUrl = make(url);
+            const res2 = await fetch(proxyUrl);
+            if (!res2.ok) continue;
+            const text = await res2.text();
+            return JSON.parse(text);
+          } catch (e2) {
+            // try next proxy
+          }
         }
+        throw err;
+      }
+    }
 
-        function createTile(src, alt){
-          const tile = document.createElement('div');
-          tile.className = 'tile';
-          const img = document.createElement('img');
+    // Populate gallery with images from remote API
+    async function populateFromApi(containerId, imageId, limit) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      try {
+        const url = `https://ai.dreambrand.studio/api/global/imageInfo?image_id=${imageId}`;
+        const json = await fetchJsonWithCors(url);
+        const data = json && json.data ? json.data : {};
+        const base = 'https://image-cloud-1318759792.cos.na-siliconvalley.myqcloud.com/';
+        console.log('=========', data);
+        // Update modal title from API prompt
+        const titleEl = document.getElementById('apiPromptTitle');
+        if (titleEl && typeof data.prompt === 'string' && data.prompt.trim()) {
+          titleEl.textContent = data.prompt;
+        }
+        // Set reference image URL for modal thumb from API path
+        apiRefImageUrl = data && data.path ? new URL(data.path, base).href : '';
+        let paths = [];
+        if (data.path) paths.push(data.path);
+        if (Array.isArray(data.images_desc)) {
+          paths = paths.concat(data.images_desc.map(d => d && d.path).filter(Boolean));
+        }
+        // Deduplicate and take first N
+        const unique = Array.from(new Set(paths));
+        const srcs = unique.slice(0, limit).map(p => new URL(p, base).href);
+        const skeletons = Array.from(container.querySelectorAll('.tile.skeleton'));
+        srcs.forEach((src, i) => {
+          const img = new Image();
           img.src = src;
-          img.alt = alt;
-          tile.appendChild(img);
-          return tile;
-        }
-
-        function openModal(src){
-          const modal = document.getElementById('imageModal');
-          const main = document.getElementById('modalMainImage');
-          const thumb = document.getElementById('modalThumb');
-          if(modal && main && thumb){
-            main.src = src;
-            // Use API reference image for the small thumb if available
-            thumb.src = apiRefImageUrl || src;
-            modal.classList.add('open');
-            document.body.style.overflow = 'hidden';
-          }
-        }
-
-        function closeModal(){
-          const modal = document.getElementById('imageModal');
-          if(modal){
-            modal.classList.remove('open');
-            document.body.style.overflow = '';
-          }
-        }
-
-        // Close handlers (overlay, close button, ESC)
-        document.addEventListener('click', (e)=>{
-          const target = e.target;
-          if(target && target.hasAttribute && target.hasAttribute('data-close')){
-            closeModal();
-          }
+          img.alt = `api-tile-${i}`;
+          img.onload = () => {
+            const tile = createTile(src, `api-tile-${i}`);
+            tile.addEventListener('click', () => openModal(src));
+            if (skeletons[i]) skeletons[i].replaceWith(tile); else container.appendChild(tile);
+          };
         });
-        document.addEventListener('keydown', (e)=>{
-          if(e.key === 'Escape') closeModal();
-        });
+      } catch (e) {
+        // Fallback to local dynamic directory
+        console.warn('API load failed, falling back to local images:', e);
+        // Clear reference image URL when API fails
+        apiRefImageUrl = '';
+        await populateLocalProgressive(containerId, `./home/${cat}/cap/dynamic/`, limit);
+      }
+    }
 
-        async function populate(containerId, base, limit){
-          const container = document.getElementById(containerId);
-          if(!container) return;
-          const names = await loadNames(base);
-          const list = names.slice(0, limit);
-          const fragment = document.createDocumentFragment();
-          list.forEach((name, i)=>{
-            const tile = createTile(base + name, `${base}-tile-${i}`);
-            fragment.appendChild(tile);
-          });
-          container.innerHTML = '';
-          container.appendChild(fragment);
-        }
+    populate('capMosaic', `./home/${cat}/`, 16);
+    populate('capThumbStatic', `./home/${cat}/cap/static/`, 9);
+    populate('capThumbDynamic', `./home/${cat}/cap/`, 9);
+    // Load dynamic gallery from remote API (fallback to local if fails)
+    // populate('capDynamicGallery', `./home/${cat}/cap/dynamic/`, 40);
+    // Render 4 rows of skeletons first (progressive loading)
+    renderSkeleton('capDynamicGallery', 5);
 
-        // Helpers for skeleton rendering
-        function getGridColumnCount(container){
-          const style = window.getComputedStyle(container);
-          const cols = style.getPropertyValue('grid-template-columns');
-          const count = cols ? cols.split(' ').filter(Boolean).length : 10;
-          return count || 10;
-        }
-        function renderSkeleton(containerId, rows){
-          const container = document.getElementById(containerId);
-          if(!container) return;
-          const cols = getGridColumnCount(container);
-          const count = Math.max(1, rows) * Math.max(1, cols);
-          const fragment = document.createDocumentFragment();
-          for(let i=0;i<count;i++){
-            const sk = document.createElement('div');
-            sk.className = 'tile skeleton';
-            fragment.appendChild(sk);
-          }
-          container.innerHTML = '';
-          container.appendChild(fragment);
-        }
-        async function populateLocalProgressive(containerId, base, limit){
-          const container = document.getElementById(containerId);
-          if(!container) return;
-          const skeletons = Array.from(container.querySelectorAll('.tile.skeleton'));
-          const names = await loadNames(base);
-          const list = names.slice(0, limit);
-          list.forEach((name, i)=>{
-            const src = base + name;
-            const img = new Image();
-            img.src = src;
-            img.alt = `${base}-tile-${i}`;
-            img.onload = ()=>{
-              const tile = createTile(src, `${base}-tile-${i}`);
-              tile.addEventListener('click', ()=> openModal(src));
-              if(skeletons[i]) skeletons[i].replaceWith(tile); else container.appendChild(tile);
-            };
-          });
-        }
+    const imageIds = {
+      'glasses': '23765336454617093',
+      'ring': '23896722623059973',
+      'necklace': '23624485423044613',
+      'bag': '24121916411631621',
+      'cap': '24121916411631621'
+    };
+    const currentImageId = imageIds[cat] || imageIds['bag']; // Default to bag if cat not found
 
-        // Helper: fetch JSON with CORS-friendly fallback (only for dev localhost)
-        async function fetchJsonWithCors(url){
-          try{
-            const res = await fetch(url);
-            if(!res.ok) throw new Error('HTTP '+res.status);
-            return await res.json();
-          }catch(err){
-            const origin = (typeof window !== 'undefined' && window.location && window.location.origin) || '';
-            const isLocal = /^(https?:\/\/)(localhost|127\.0\.0\.1)/i.test(origin);
-            // Only attempt proxy fallback during local dev to avoid affecting production
-            if(!isLocal) throw err;
-            const candidates = [
-              u => 'https://api.allorigins.win/raw?url=' + encodeURIComponent(u),
-              u => 'https://cors.isomorphic-git.org/' + u
-            ];
-            for(const make of candidates){
-              try{
-                const proxyUrl = make(url);
-                const res2 = await fetch(proxyUrl);
-                if(!res2.ok) continue;
-                const text = await res2.text();
-                return JSON.parse(text);
-              }catch(e2){
-                // try next proxy
-              }
-            }
-            throw err;
-          }
-        }
-
-        // Populate gallery with images from remote API
-        async function populateFromApi(containerId, imageId, limit){
-          const container = document.getElementById(containerId);
-          if(!container) return;
-          try{
-            const url = `https://ai.dreambrand.studio/api/global/imageInfo?image_id=${imageId}`;
-            const json = await fetchJsonWithCors(url);
-            const data = json && json.data ? json.data : {};
-            const base = 'https://image-cloud-1318759792.cos.na-siliconvalley.myqcloud.com/';
-            console.log('=========', data);
-            // Update modal title from API prompt
-            const titleEl = document.getElementById('apiPromptTitle');
-            if(titleEl && typeof data.prompt === 'string' && data.prompt.trim()){
-              titleEl.textContent = data.prompt;
-            }
-            // Set reference image URL for modal thumb from API path
-            apiRefImageUrl = data && data.path ? new URL(data.path, base).href : '';
-            let paths = [];
-            if(data.path) paths.push(data.path);
-            if(Array.isArray(data.images_desc)){
-              paths = paths.concat(data.images_desc.map(d=>d && d.path).filter(Boolean));
-            }
-            // Deduplicate and take first N
-            const unique = Array.from(new Set(paths));
-            const srcs = unique.slice(0, limit).map(p => new URL(p, base).href);
-            const skeletons = Array.from(container.querySelectorAll('.tile.skeleton'));
-            srcs.forEach((src, i)=>{
-              const img = new Image();
-              img.src = src;
-              img.alt = `api-tile-${i}`;
-              img.onload = ()=>{
-                const tile = createTile(src, `api-tile-${i}`);
-                tile.addEventListener('click', ()=> openModal(src));
-                if(skeletons[i]) skeletons[i].replaceWith(tile); else container.appendChild(tile);
-              };
-            });
-          }catch(e){
-            // Fallback to local dynamic directory
-            console.warn('API load failed, falling back to local images:', e);
-            // Clear reference image URL when API fails
-            apiRefImageUrl = '';
-            await populateLocalProgressive(containerId, `./home/${cat}/cap/dynamic/`, limit);
-          }
-        }
-
-        populate('capMosaic', `./home/${cat}/`, 16);
-        populate('capThumbStatic', `./home/${cat}/cap/static/`, 9);
-        populate('capThumbDynamic', `./home/${cat}/cap/`, 9);
-        // Load dynamic gallery from remote API (fallback to local if fails)
-        // populate('capDynamicGallery', `./home/${cat}/cap/dynamic/`, 40);
-        // Render 4 rows of skeletons first (progressive loading)
-        renderSkeleton('capDynamicGallery', 5);
-
-        const imageIds = {
-          'glasses': '23765336454617093',
-          'ring': '23896722623059973',
-          'necklace': '23624485423044613',
-          'bag': '24121916411631621',
-          'cap': '24121916411631621' 
-        };
-        const currentImageId = imageIds[cat] || imageIds['bag']; // Default to bag if cat not found
-
-        populateFromApi('capDynamicGallery', currentImageId, 50);
-      })();
-    </script>
+    populateFromApi('capDynamicGallery', currentImageId, 50);
+  })();
+</script>
